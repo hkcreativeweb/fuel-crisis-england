@@ -2,16 +2,15 @@ import type { Metadata } from "next";
 import { PlannedProtestTeaser } from "@/components/home/PlannedProtestTeaser";
 import { LatestNewsPreview } from "@/components/news/LatestNewsPreview";
 import { LatestFuelPrices } from "@/components/home/LatestFuelPrices";
-import { CartoonPanel } from "@/components/home/CartoonPanel";
 import { HistoryTeaser } from "@/components/home/HistoryTeaser";
 import { EuropeTeaser } from "@/components/home/EuropeTeaser";
 import { PetitionBanner } from "@/components/petition/PetitionBanner";
 import { FuelFinderSection } from "@/components/live/FuelFinderSection";
 import { FuelCrisisExplainer } from "@/components/home/FuelCrisisExplainer";
 import { PumpSign } from "@/components/home/PumpSign";
+import { HomeJumpNav } from "@/components/home/HomeJumpNav";
 import { Hero } from "@/components/home/Hero";
 import { CampaignMessage } from "@/components/home/CampaignMessage";
-import { QuestionIsNotJustPrice } from "@/components/home/QuestionIsNotJustPrice";
 import { FollowOneLitreTeaser } from "@/components/home/FollowOneLitreTeaser";
 import { TheBigQuestion } from "@/components/home/TheBigQuestion";
 import { FuelQuiz } from "@/components/home/FuelQuiz";
@@ -19,7 +18,6 @@ import { TwentyPoundsSection } from "@/components/home/TwentyPoundsSection";
 import { ImpactSection } from "@/components/home/ImpactSection";
 import { CalculatorSection } from "@/components/home/CalculatorSection";
 import { GovernmentHasChoice } from "@/components/home/GovernmentHasChoice";
-import { TheQuestionWeShouldAsk } from "@/components/home/TheQuestionWeShouldAsk";
 import { SourcesTeaser } from "@/components/home/SourcesTeaser";
 import { TakeActionSection } from "@/components/home/TakeActionSection";
 import { FinalMessage } from "@/components/home/FinalMessage";
@@ -65,6 +63,7 @@ export default async function HomePage() {
   return (
     <>
       <Hero />
+      <HomeJumpNav />
       <CampaignMessage />
       <LatestFuelPrices />
       <FuelCrisisExplainer />
@@ -77,14 +76,10 @@ export default async function HomePage() {
       <EuropeTeaser />
       <SourcesTeaser />
       <PetitionBanner />
-      <div className="cv-auto"><CartoonPanel n={2} tone="slate" /></div>
-      <div className="cv-auto"><QuestionIsNotJustPrice /></div>
       <div className="cv-auto"><FollowOneLitreTeaser /></div>
       <div className="cv-auto"><ImpactSection /></div>
       <div className="cv-auto"><CalculatorSection prices={prices} /></div>
-      <div className="cv-auto"><CartoonPanel n={4} tone="slate" /></div>
       <div className="cv-auto"><FuelQuiz {...petrol} /></div>
-      <div className="cv-auto"><TheQuestionWeShouldAsk {...petrol} /></div>
       <div className="cv-auto"><PlannedProtestTeaser /></div>
       <LatestNewsPreview count={3} />
       <div className="cv-auto"><TakeActionSection /></div>

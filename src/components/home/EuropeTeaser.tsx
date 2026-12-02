@@ -2,15 +2,15 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { LinkButton } from "@/components/ui/Button";
 import { StatusBadge } from "@/components/ui/StatusBadge";
-import { europeFuelPrices, europeFuelPriceSource, eu27AveragePetrolEUR, eu27AverageDieselEUR } from "@/lib/data/europe-fuel-prices";
+import { getEuropeData } from "@/lib/data/europe-live";
 import { formatDate } from "@/lib/utils";
-
-const uk = europeFuelPrices.find((c) => c.isUK)!;
 
 const eur = (n: number) => `€${n.toFixed(2)}`;
 
 /** A compact UK-versus-EU-27 comparison, linking to the full country-by-country page. */
-export function EuropeTeaser() {
+export async function EuropeTeaser() {
+  const { prices, source: europeFuelPriceSource, avgPetrolEUR: eu27AveragePetrolEUR, avgDieselEUR: eu27AverageDieselEUR } = await getEuropeData();
+  const uk = prices.find((c) => c.isUK)!;
   const rows = [
     { fuel: "Petrol", uk: uk.petrol.totalEUR, eu: eu27AveragePetrolEUR },
     { fuel: "Diesel", uk: uk.diesel.totalEUR, eu: eu27AverageDieselEUR },

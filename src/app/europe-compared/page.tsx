@@ -4,13 +4,15 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { EuropeCompared } from "@/components/europe/EuropeCompared";
 import { StatusBadge } from "@/components/ui/StatusBadge";
+import { getEuropeData } from "@/lib/data/europe-live";
 
 export const metadata: Metadata = pageMetadata("/europe-compared", {
   title: "Europe Compared",
   description: "How UK petrol and diesel prices compare with all 27 EU member states: price before tax, duty, VAT and total pump price, sourced from the European Commission's Weekly Oil Bulletin.",
 });
 
-export default function EuropeComparedPage() {
+export default async function EuropeComparedPage() {
+  const data = await getEuropeData();
   return (
     <>
       <section className="border-b border-white/10 bg-navy-950 py-16 sm:py-24">
@@ -37,7 +39,7 @@ export default function EuropeComparedPage() {
         <Container>
           <SectionHeading number="05" eyebrow="Europe" title="How the UK compares" description="Choose a country to see the full price breakdown, or scan the full ranking below." rule />
           <div className="mt-10">
-            <EuropeCompared />
+            <EuropeCompared data={data} />
           </div>
         </Container>
       </section>

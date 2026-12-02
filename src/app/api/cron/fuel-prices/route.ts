@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { refreshFuelPrices } from "@/lib/data/desnz-weekly-prices";
 import { refreshNews } from "@/lib/server/news-feeds";
+import { refreshEuropeData } from "@/lib/data/europe-live";
 
 /** Daily Vercel Cron: validates and stores the latest GOV.UK fuel prices (plus history) and the latest news articles as last-good copies. */
 export async function GET(request: Request) {
@@ -9,6 +10,6 @@ export async function GET(request: Request) {
   if (request.headers.get("authorization") !== `Bearer ${secret}`) {
     return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });
   }
-  const [fuel, news] = await Promise.all([refreshFuelPrices(), refreshNews()]);
-  return NextResponse.json({ ok: fuel.ok && news.ok, fuel, news }, { status: fuel.ok || news.ok ? 200 : 502 });
+  const [fuel, news, europe] = await Promise.all([refreshFuelPrices(), refreshNews(), refreshEuropeData()]);
+  return NextResponse.json({ ok: fuel.ok && news.ok && europe.ok, fuel, news, europe }, { status: fuel.ok || news.ok || europe.ok ? 200 : 502 });
 }

@@ -45,6 +45,19 @@ export async function Hero() {
           <p className="mt-5 max-w-md text-lg leading-relaxed text-slate-200">
             Fuel Crisis England brings together fuel prices, taxes, costs, history and public information in one place.
           </p>
+          <a href="#latest-prices" aria-label="Latest UK weekly average pump prices: see details" className="mt-5 grid max-w-md grid-cols-2 gap-4 rounded-lg border border-white/15 bg-navy-950/70 p-4 backdrop-blur lg:hidden">
+            {rows.map(({ label, figure }) => (
+              <span key={label} className="block">
+                <span className="block text-xs font-semibold uppercase tracking-wide text-slate-300">{label}</span>
+                <span className="mt-0.5 block text-3xl font-extrabold tabular-nums">
+                  {figure.current.toFixed(1)}
+                  <span className="ml-1 text-sm font-bold text-slate-300">p/L</span>
+                </span>
+                <span className="mt-0.5 block text-xs text-slate-300">{change(figure.current, figure.previous)}</span>
+              </span>
+            ))}
+            <span className="col-span-2 block text-xs text-slate-300">{figures.petrol.dataPeriod} · GOV.UK weekly average ↓</span>
+          </a>
           <p className="mt-4 max-w-md border-l-2 border-petrol-300 pl-4 text-base font-semibold leading-snug text-white">
             A fuel crisis is also about affordability, taxation and the cost of living, not only about whether fuel is on the shelf.
           </p>
@@ -67,7 +80,7 @@ export async function Hero() {
         </div>
 
         <div className="space-y-5">
-          <div className="rounded-lg border border-white/15 bg-navy-950/70 p-5 backdrop-blur sm:p-6">
+          <div className="hidden rounded-lg border border-white/15 bg-navy-950/70 p-5 backdrop-blur sm:p-6 lg:block">
             <p className="text-xs font-bold uppercase tracking-[0.12em] text-slate-300">UK weekly average pump prices</p>
             <div className="mt-3 grid grid-cols-2 gap-4">
               {rows.map(({ label, figure }) => (

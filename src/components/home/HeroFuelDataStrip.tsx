@@ -5,7 +5,6 @@ import Link from "next/link";
 import type { FuelType } from "@/lib/types";
 import {
   ukWeeklyAverageSource,
-  internationalBenchmark,
   internationalBenchmarkMeta,
   internationalBenchmarkSource,
   trendDirection,
@@ -78,9 +77,9 @@ export function UkPriceCards({ ukWeekly }: { ukWeekly: Record<FuelType, WeeklyFi
 }
 
 /** US EIA retail benchmark: deliberately smaller and visually secondary to the UK prices. */
-export function InternationalContext() {
+export function InternationalContext({ benchmark }: { benchmark: Record<FuelType, WeeklyFigure> }) {
   const [fuel, setFuel] = useState<FuelType>("petrol");
-  const figure = internationalBenchmark[fuel];
+  const figure = benchmark[fuel];
   const meta = internationalBenchmarkMeta[fuel];
 
   return (

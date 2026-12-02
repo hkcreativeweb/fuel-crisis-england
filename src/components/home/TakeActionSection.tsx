@@ -16,7 +16,7 @@ const actions = [
 /** The "what can you do" section: the real petition count, the ways to take part, and share buttons. Photo is illustrative. */
 export function TakeActionSection() {
   return (
-    <section className="bg-navy-950 py-12 sm:py-16">
+    <section id="take-action" className="scroll-mt-24 bg-navy-950 py-12 sm:py-16">
       <Container>
         <SectionHeading
           tone="dark"

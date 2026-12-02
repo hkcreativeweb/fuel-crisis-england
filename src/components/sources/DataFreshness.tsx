@@ -1,7 +1,8 @@
 import { getLatestUkWeeklyAverage, desnzWeeklySource } from "@/lib/data/desnz-weekly-prices";
+import { getInternationalBenchmark } from "@/lib/data/eia-weekly-prices";
 import { getBrentWeekly, getGbpUsdDaily } from "@/lib/data/market-data";
-import { internationalBenchmark, internationalBenchmarkSource } from "@/lib/data/hero-fuel-snapshot";
-import { europeFuelPriceSource } from "@/lib/data/europe-fuel-prices";
+import { internationalBenchmarkSource } from "@/lib/data/hero-fuel-snapshot";
+import { getEuropeData } from "@/lib/data/europe-live";
 import { liveIndicators } from "@/lib/data/live-snapshot";
 import { fuelDutyTimeline } from "@/lib/data/fuel-duty-timeline";
 import { fuelDutyReceiptsPartYear } from "@/lib/data/hmrc-receipts";
@@ -27,7 +28,8 @@ const date = (s: string | null | undefined) => (s ? (isIsoDate(s) ? formatDate(s
  * hours; everything else is checked and entered by hand.
  */
 export async function DataFreshness() {
-  const [{ figures, fromLiveSource }, brent, fx] = await Promise.all([getLatestUkWeeklyAverage(), getBrentWeekly(), getGbpUsdDaily()]);
+  const [{ figures, fromLiveSource }, brent, fx, internationalBenchmark, europe] = await Promise.all([getLatestUkWeeklyAverage(), getBrentWeekly(), getGbpUsdDaily(), getInternationalBenchmark(), getEuropeData()]);
+  const europeFuelPriceSource = europe.source;
   const indicator = (id: string) => liveIndicators.find((i) => i.id === id);
   const cpi = indicator("inflation");
   const earnings = indicator("earnings");
@@ -66,7 +68,7 @@ export async function DataFreshness() {
     },
     {
       dataset: "US average retail petrol and diesel",
-      method: "manual",
+      method: "automatic",
       dateLabel: `Latest published: ${date(internationalBenchmark.petrol.lastUpdated)}`,
       source: "U.S. EIA",
       url: internationalBenchmarkSource.url,
@@ -74,7 +76,7 @@ export async function DataFreshness() {
     {
       dataset: "Europe comparison (EU-27)",
       method: "manual",
-      dateLabel: `Week of ${date(europeFuelPriceSource.dataDate)}, published ${date(europeFuelPriceSource.publishedDate)}`,
+      dateLabel: `Week of ${date(europeFuelPriceSource.dataDate)}, retrieved ${date(europeFuelPriceSource.publishedDate)}`,
       source: europeFuelPriceSource.name,
       url: europeFuelPriceSource.url,
     },

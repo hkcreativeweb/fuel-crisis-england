@@ -2,17 +2,19 @@
 
 import { useMemo, useState } from "react";
 import type { FuelType } from "@/lib/types";
-import { europeFuelPrices, europeFuelPriceSource, ukFuelPriceSourceNote, eu27AveragePetrolEUR, eu27AverageDieselEUR } from "@/lib/data/europe-fuel-prices";
-import { cn } from "@/lib/utils";
+import type { EuropeData } from "@/lib/data/europe-live";
+import { cn, formatDate } from "@/lib/utils";
 
-const uk = europeFuelPrices.find((c) => c.isUK)!;
-
-function breakdownFor(fuel: FuelType, countryCode: string) {
-  const c = europeFuelPrices.find((x) => x.code === countryCode)!;
-  return fuel === "petrol" ? c.petrol : c.diesel;
-}
-
-export function EuropeCompared() {
+export function EuropeCompared({ data }: { data: EuropeData }) {
+  const europeFuelPrices = data.prices;
+  const europeFuelPriceSource = data.source;
+  const eu27AveragePetrolEUR = data.avgPetrolEUR;
+  const eu27AverageDieselEUR = data.avgDieselEUR;
+  const uk = europeFuelPrices.find((c) => c.isUK)!;
+  const breakdownFor = (f: FuelType, countryCode: string) => {
+    const c = europeFuelPrices.find((x) => x.code === countryCode)!;
+    return f === "petrol" ? c.petrol : c.diesel;
+  };
   const [fuel, setFuel] = useState<FuelType>("petrol");
   const [sortAsc, setSortAsc] = useState(true);
   const [spotlightCode, setSpotlightCode] = useState("DE");
@@ -21,7 +23,7 @@ export function EuropeCompared() {
     const rows = europeFuelPrices.map((c) => ({ ...c, b: fuel === "petrol" ? c.petrol : c.diesel }));
     rows.sort((a, b) => (sortAsc ? a.b.totalEUR - b.b.totalEUR : b.b.totalEUR - a.b.totalEUR));
     return rows;
-  }, [fuel, sortAsc]);
+  }, [fuel, sortAsc, europeFuelPrices]);
 
   const ukB = fuel === "petrol" ? uk.petrol : uk.diesel;
   const spotlight = breakdownFor(fuel, spotlightCode);
@@ -182,8 +184,8 @@ export function EuropeCompared() {
           <a href={europeFuelPriceSource.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-petrol-600 underline underline-offset-2">
             {europeFuelPriceSource.name}
           </a>
-          , data for the week of 14 September 2026, published 16 September 2026. UK figures use the same
-          GOV.UK/DESNZ data as the rest of this site, converted to EUR using the {ukFuelPriceSourceNote.fxSource}.
+          , data for the week of {formatDate(europeFuelPriceSource.dataDate)}, retrieved {formatDate(europeFuelPriceSource.publishedDate)}. UK figures use the same
+          GOV.UK/DESNZ data as the rest of this site, converted to EUR using the {data.fxSource}.
           EUR figures are for comparison only. They are not what UK motorists pay.
         </p>
       </div>

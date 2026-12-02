@@ -249,8 +249,8 @@ export const yearlySnapshots: Record<string, YearlySnapshot> = {
     return s;
   })(),
   "2026": (() => {
-    let s = withFuel("2026", "21 September 2026", 172.01, 195.53, 52.95, 20);
-    s.pricesAsOf = "Week commencing 21 September 2026: a dated snapshot kept for comparison, not a 2026 annual average and not today's price (see Live Fuel Prices for the current figure)";
+    let s = withFuel("2026", "30 November 2026", 157.47, 190.02, 52.95, 20);
+    s.pricesAsOf = "Week commencing 30 November 2026: a dated snapshot kept for comparison, not a 2026 annual average and not today's price (see Live Fuel Prices for the current figure)";
     s = withMinimumWage(s, 12.71, "21 and over (National Living Wage)", "From 1 April 2026");
     s.minimumWageNote = NMW_THRESHOLD_NOTE;
     s = withBankRate(s, 3.75, "18 December 2025");

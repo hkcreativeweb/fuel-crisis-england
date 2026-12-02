@@ -3,7 +3,7 @@ import "server-only";
 import type { ClaimEvidence } from "@/components/faq/ClaimChecker";
 import { getLatestUkWeeklyAverage, desnzWeeklySource } from "@/lib/data/desnz-weekly-prices";
 import { fuelDutyTimeline } from "@/lib/data/fuel-duty-timeline";
-import { europeFuelPrices, europeFuelPriceSource } from "@/lib/data/europe-fuel-prices";
+import { getEuropeData } from "@/lib/data/europe-live";
 import { cmaMarginPoints, cmaMarginSource, cmaPassThroughFindings } from "@/lib/data/cma-margins";
 import { formatDate } from "@/lib/utils";
 
@@ -33,6 +33,7 @@ export async function getClaimEvidence(): Promise<ClaimEvidence[]> {
   const previousRate = sinceIndex > 0 ? dated[sinceIndex - 1].ratePencePerLitre : null;
   const diesel = figures.diesel.current;
 
+  const { prices: europeFuelPrices, source: europeFuelPriceSource } = await getEuropeData();
   const byPetrol = [...europeFuelPrices].sort((a, b) => b.petrol.totalEUR - a.petrol.totalEUR);
   const ukRank = byPetrol.findIndex((c) => c.isUK) + 1;
   const uk = byPetrol[ukRank - 1];
