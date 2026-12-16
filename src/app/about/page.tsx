@@ -349,6 +349,13 @@ export default function AboutPage() {
               We aim to make complex information easier to understand, provide transparent sources and give
               visitors tools to explore the evidence themselves.
             </p>
+            <p>
+              Our other campaign:{" "}
+              <a href={siteConfig.otherCampaign.url} target="_blank" rel="noopener" className="font-semibold underline underline-offset-2 hover:text-white">
+                {siteConfig.otherCampaign.name}
+              </a>
+              . {siteConfig.otherCampaign.description} The two projects share contact details but are run separately.
+            </p>
             <p className="pt-2 text-xs font-bold uppercase tracking-[0.14em] text-petrol-300">Created by HK Creative Web</p>
             <p>
               Website created by{" "}

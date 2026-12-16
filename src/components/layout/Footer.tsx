@@ -91,6 +91,13 @@ export function Footer() {
             </a>
             .
           </p>
+          <p>
+            Our other campaign:{" "}
+            <a href={siteConfig.otherCampaign.url} target="_blank" rel="noopener" className="font-semibold text-slate-300 underline underline-offset-2 hover:text-white">
+              {siteConfig.otherCampaign.name}
+            </a>
+            .
+          </p>
           <p className="max-w-3xl text-[11px] leading-relaxed sm:text-xs">
             Figures are labelled as live, historical, provisional or estimated, and link to their sources. Government statistics, third-party datasets and photographs remain the
             property of their owners and are used under their stated licences; see{" "}

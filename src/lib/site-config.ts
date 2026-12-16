@@ -17,6 +17,12 @@ export const siteConfig = {
     short: "Fuel Crisis England is an independent initiative and is not affiliated with any government body, political party, company or other organisation.",
     badge: "Fuel Crisis England is independent and unaffiliated with government, political parties, companies or other organisations.",
   },
+  /** A sister campaign by the same organiser. Shown as a plain link, not as an endorsement. */
+  otherCampaign: {
+    name: "Defund the BBC",
+    url: "https://defundthebbc.co.uk/",
+    description: "An independent public campaign about compulsory BBC funding and the proposed £150 media licence.",
+  },
   contact: {
     phoneDisplay: "07943 137238",
     phoneHref: "tel:07943137238",
