@@ -13,12 +13,12 @@ const lanTest = process.env.FCE_LAN_TEST === "1";
  */
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://vercel.live`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://vercel.live https://challenges.cloudflare.com`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' blob: data: https://vercel.live https://vercel.com",
   "font-src 'self' data: https://vercel.live",
-  `connect-src 'self' https://vercel.live wss://ws-us3.pusher.com${isDev ? " ws:" : ""}`,
-  "frame-src https://vercel.live",
+  `connect-src 'self' https://vercel.live wss://ws-us3.pusher.com https://challenges.cloudflare.com${isDev ? " ws:" : ""}`,
+  "frame-src https://vercel.live https://challenges.cloudflare.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

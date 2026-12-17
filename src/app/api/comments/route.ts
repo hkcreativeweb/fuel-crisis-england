@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getApprovedComments, submitComment } from "@/lib/server/comment-store";
 import { notifyNewComment } from "@/lib/server/notify";
 import { isCommentTopic } from "@/lib/data/comment-topics";
+import { checkSubmission } from "@/lib/server/spam-guard";
 
 const DEFAULT_LIMIT = 10;
 const MAX_LIMIT = 30;
@@ -39,6 +40,12 @@ export async function POST(request: Request) {
   // success to bots without recording anything.
   if (typeof body.companyWebsite === "string" && body.companyWebsite.trim() !== "") {
     return NextResponse.json({ success: true });
+  }
+
+  const guard = await checkSubmission(request, body);
+  if (!guard.ok) {
+    if (guard.silent) return NextResponse.json({ success: true });
+    return NextResponse.json({ success: false, errors: { form: guard.error } }, { status: guard.status });
   }
 
   const result = await submitComment({

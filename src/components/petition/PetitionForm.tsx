@@ -1,8 +1,9 @@
 "use client";
 
-import { useId, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Alert } from "@/components/ui/Alert";
+import { TurnstileWidget, type TurnstileHandle } from "@/components/ui/TurnstileWidget";
 import { PetitionThanks } from "@/components/petition/PetitionThanks";
 import { driverCategoryLabels } from "@/lib/data/public-experiences";
 import type { DriverCategory } from "@/lib/types";
@@ -53,6 +54,12 @@ export function PetitionForm() {
   const [signatureCount, setSignatureCount] = useState<number | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const formErrorRef = useRef<HTMLDivElement>(null);
+  const startedAt = useRef(0);
+  const turnstileRef = useRef<TurnstileHandle>(null);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, []);
 
   /** Brings the first problem into view, so a failed submit is never silent at the bottom of a long form. */
   function showFirstProblem() {
@@ -92,9 +99,10 @@ export function PetitionForm() {
       const res = await fetch("/api/petition", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify({ ...values, formStartedAt: startedAt.current, turnstileToken }),
       });
       const data = await res.json();
+      turnstileRef.current?.reset();
 
       if (!res.ok || !data.success) {
         setErrors(data.errors ?? { form: "Something went wrong. Please try again." });
@@ -109,6 +117,7 @@ export function PetitionForm() {
       setErrors({});
       router.refresh();
     } catch {
+      turnstileRef.current?.reset();
       setStatus("error");
       setErrors({ form: "We couldn't reach the server. Please check your connection and try again." });
       showFirstProblem();
@@ -295,6 +304,8 @@ export function PetitionForm() {
         </label>
         <FieldError id={`${formId}-privacy-error`} message={errors.privacyConsent} />
       </div>
+
+      <TurnstileWidget ref={turnstileRef} onToken={setTurnstileToken} />
 
       <div ref={formErrorRef} tabIndex={-1} data-has-error={errors.form ? "true" : "false"} className="outline-none">
         {errors.form ? <Alert tone="error" title="Your signature has not been recorded.">{errors.form}</Alert> : null}

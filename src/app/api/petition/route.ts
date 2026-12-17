@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getPetitionSignatureCount, recordPetitionSubmission } from "@/lib/server/petition-store";
+import { checkSubmission, tooManyLinks } from "@/lib/server/spam-guard";
 import type { DriverCategory } from "@/lib/types";
 
 const VALID_CATEGORIES: DriverCategory[] = [
@@ -43,6 +44,12 @@ export async function POST(request: Request) {
     return NextResponse.json({ success: true, signatureCount: null });
   }
 
+  const guard = await checkSubmission(request, body);
+  if (!guard.ok) {
+    if (guard.silent) return NextResponse.json({ success: true, signatureCount: null });
+    return NextResponse.json({ success: false, errors: { form: guard.error } }, { status: guard.status });
+  }
+
   const fullName = sanitize(body.fullName, MAX_SHORT);
   const email = sanitize(body.email, MAX_SHORT);
   const postcode = sanitize(body.postcode, 12);
@@ -59,6 +66,9 @@ export async function POST(request: Request) {
   if (!areaOrCounty) errors.areaOrCounty = "Enter your general area or county.";
   if (!VALID_CATEGORIES.includes(category)) errors.category = "Select an option.";
   if (!impactSummary || impactSummary.length < 3) errors.impactSummary = "Tell us how fuel prices are affecting you (at least 3 characters).";
+  if (tooManyLinks(`${impactSummary} ${desiredChanges} ${areaOrCounty}`)) {
+    errors.impactSummary = "Please remove the links from your message.";
+  }
   if (!privacyConsent) errors.privacyConsent = "You must agree to the privacy policy to submit the form.";
 
   if (Object.keys(errors).length > 0) {

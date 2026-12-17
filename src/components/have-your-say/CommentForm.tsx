@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Alert } from "@/components/ui/Alert";
+import { TurnstileWidget, type TurnstileHandle } from "@/components/ui/TurnstileWidget";
 import { COMMENT_TOPICS } from "@/lib/data/comment-topics";
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -10,6 +11,12 @@ export function CommentForm({ onPosted }: { onPosted?: () => void }) {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const formRef = useRef<HTMLFormElement>(null);
+  const startedAt = useRef(0);
+  const turnstileRef = useRef<TurnstileHandle>(null);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, []);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -31,9 +38,12 @@ export function CommentForm({ onPosted }: { onPosted?: () => void }) {
           topic: data.get("topic"),
           comment: data.get("comment"),
           companyWebsite: data.get("companyWebsite"),
+          formStartedAt: startedAt.current,
+          turnstileToken,
         }),
       });
       const body = await res.json().catch(() => null);
+      turnstileRef.current?.reset();
 
       if (res.ok && body?.success) {
         setStatus("success");
@@ -45,6 +55,7 @@ export function CommentForm({ onPosted }: { onPosted?: () => void }) {
       setErrors(body?.errors || { form: "Something went wrong. Please try again." });
       setStatus("error");
     } catch {
+      turnstileRef.current?.reset();
       setErrors({ form: "Couldn't reach the server. Please check your connection and try again." });
       setStatus("error");
     }
@@ -125,6 +136,9 @@ export function CommentForm({ onPosted }: { onPosted?: () => void }) {
             className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm text-charcoal-700 focus:border-petrol-500 focus:outline-none"
           />
           {errors.comment ? <p className="mt-1 text-xs font-semibold text-red-700">{errors.comment}</p> : null}
+        </div>
+        <div className="sm:col-span-2 empty:hidden">
+          <TurnstileWidget ref={turnstileRef} onToken={setTurnstileToken} />
         </div>
         {errors.form ? (
           <div className="sm:col-span-2">
