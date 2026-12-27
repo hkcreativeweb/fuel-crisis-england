@@ -3,7 +3,6 @@ import { LinkButton } from "@/components/ui/Button";
 import { SafeImage } from "@/components/ui/SafeImage";
 import { PhotoCredit } from "@/components/ui/PhotoCredit";
 import { OutOfDate } from "@/components/ui/OutOfDate";
-import { CountUp } from "@/components/ui/CountUp";
 import { getLatestUkWeeklyAverage } from "@/lib/data/desnz-weekly-prices";
 import { ukWeeklyAverageSource } from "@/lib/data/hero-fuel-snapshot";
 import { imageCredits } from "@/lib/data/image-credits";
@@ -39,7 +38,7 @@ export async function Hero() {
               <div key={label}>
                 <p className="text-sm font-semibold text-slate-200">{label}</p>
                 <p className="mt-1 text-4xl font-extrabold tabular-nums sm:text-5xl">
-                  <CountUp value={figure.current} decimals={1} />
+                  {figure.current.toFixed(1)}
                   <span className="ml-1 text-base font-bold text-slate-300">p/L</span>
                 </p>
                 <p className="mt-1 text-sm font-semibold text-white">{change(figure.current, figure.previous)}</p>

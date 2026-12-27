@@ -15,7 +15,7 @@ import { FuelDutyHistoryTable } from "@/components/money-flow/FuelDutyHistoryTab
 import { PetitionBanner } from "@/components/petition/PetitionBanner";
 
 export const metadata: Metadata = pageMetadata("/fuel-duty-and-tax", {
-  title: "Fuel Duty & Tax",
+  title: "UK Fuel Duty and VAT on petrol and diesel",
   description: "What fuel duty and VAT are, how they affect the price per litre, and the difference between a fixed tax and a percentage-based tax.",
 });
 

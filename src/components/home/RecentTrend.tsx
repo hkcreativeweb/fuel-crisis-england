@@ -1,4 +1,5 @@
 import { fetchDesnzWeeklyRows } from "@/lib/data/desnz-weekly-prices";
+import { ChartData } from "@/components/charts/ChartData";
 import { formatDate } from "@/lib/utils";
 
 const W = 320;
@@ -16,7 +17,7 @@ function path(values: number[], min: number, max: number): string {
     .join(" ");
 }
 
-function Line({ label, values, first, last, colour }: { label: string; values: number[]; first: string; last: string; colour: string }) {
+function Line({ label, values, dates, first, last, colour }: { label: string; values: number[]; dates: string[]; first: string; last: string; colour: string }) {
   const min = Math.min(...values);
   const max = Math.max(...values);
   const change = values[values.length - 1] - values[0];
@@ -37,6 +38,7 @@ function Line({ label, values, first, last, colour }: { label: string; values: n
         <span>{first}</span>
         <span>{last}</span>
       </div>
+      <ChartData summary={words} caption={`${label} by week`} columns={["Week commencing", "Price (p/L)"]} rows={values.map((v, i) => [dates[i], v.toFixed(1)])} />
       <p className="mt-1 text-xs text-charcoal-600">
         Low {min.toFixed(1)}p · High {max.toFixed(1)}p
       </p>
@@ -57,8 +59,8 @@ export async function RecentTrend() {
   const last = formatDate(rows[rows.length - 1].date);
   return (
     <div className="mt-6 grid gap-4 sm:grid-cols-2">
-      <Line label="Petrol" values={rows.map((r) => r.petrol)} first={first} last={last} colour="#0f766e" />
-      <Line label="Diesel" values={rows.map((r) => r.diesel)} first={first} last={last} colour="#1e3a5f" />
+      <Line label="Petrol" values={rows.map((r) => r.petrol)} dates={rows.map((r) => formatDate(r.date))} first={first} last={last} colour="#0f766e" />
+      <Line label="Diesel" values={rows.map((r) => r.diesel)} dates={rows.map((r) => formatDate(r.date))} first={first} last={last} colour="#1e3a5f" />
     </div>
   );
 }

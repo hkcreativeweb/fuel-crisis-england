@@ -8,11 +8,11 @@ import { siteConfig } from "@/lib/site-config";
  * title), and a shared link to any page would preview as the homepage.
  * Paths are resolved against metadataBase (the real site domain).
  */
-const shareImage = {
-  url: "/opengraph-image.jpg",
+export const shareImage = {
+  url: "/og",
   width: 1200,
   height: 630,
-  alt: "Fuel Crisis England: Fuel isn't just a number on a pump.",
+  alt: "Latest UK weekly average petrol and diesel prices, with the week they apply to.",
 };
 
 export function pageMetadata(path: string, { title, description, image }: { title: string; description: string; image?: typeof shareImage }): Metadata {

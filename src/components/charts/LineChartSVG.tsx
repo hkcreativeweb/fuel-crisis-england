@@ -1,6 +1,7 @@
 "use client";
 
 import { useId } from "react";
+import { ChartData } from "@/components/charts/ChartData";
 import type { EconomicSeries } from "@/lib/types";
 
 const WIDTH = 640;
@@ -117,6 +118,17 @@ export function LineChartSVG({ series, periods, indexed = false }: { series: Eco
           </span>
         ))}
       </div>
+      <ChartData
+        summary={series
+          .map((s) => {
+            const known = periods.flatMap((period) => s.points.filter((p) => p.period === period && p.value !== null));
+            return known.length ? `${s.label}: ${known[0].value} ${s.unit} in ${known[0].period}, ${known[known.length - 1].value} ${s.unit} in ${known[known.length - 1].period}.` : `${s.label}: no figures.`;
+          })
+          .join(" ")}
+        caption="Chart figures"
+        columns={["Period", ...series.map((s) => `${s.label} (${s.unit})`)]}
+        rows={periods.map((period) => [period, ...series.map((s) => s.points.find((p) => p.period === period)?.value ?? "No figure")])}
+      />
       {indexed ? (
         <p className="mt-2 text-xs text-charcoal-600">
           Each line is indexed to its own starting value = 100, so series in different units (e.g.

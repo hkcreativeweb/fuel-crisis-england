@@ -22,7 +22,7 @@ import { formatDate } from "@/lib/utils";
 import { FuelFinderSection } from "@/components/live/FuelFinderSection";
 
 export const metadata: Metadata = pageMetadata("/latest-fuel-prices", {
-  title: "Latest Fuel Prices",
+  title: "Latest UK fuel prices, duty and oil price",
   description: "The latest available UK fuel-price data, updated automatically: pump prices, Fuel Duty, VAT, crude oil, exchange rates and other indicators, each with its date and source.",
 });
 

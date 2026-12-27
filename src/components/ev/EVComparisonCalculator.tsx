@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { calculateOwnership, evComparisonDefaults } from "@/lib/calculator/ev-comparison";
+import { ChartData } from "@/components/charts/ChartData";
 import { evedElectric, longDate, vedStandard } from "@/lib/data/policy-facts";
 import { formatGBP, cn, formatDate } from "@/lib/utils";
 
@@ -327,6 +328,12 @@ export function EVComparisonCalculator({ petrolPence, petrolUpdated }: { petrolP
           <p className="text-xs font-bold uppercase tracking-wide text-charcoal-500">Total cost over ownership period</p>
           <div className="mt-3">
             <CumulativeChart ice={result.ice.cumulativeByYear} ev={result.ev.cumulativeByYear} />
+            <ChartData
+              summary={`After ${result.ice.cumulativeByYear.length} years: petrol or diesel about £${Math.round(result.ice.cumulativeByYear.at(-1) ?? 0).toLocaleString("en-GB")}, electric about £${Math.round(result.ev.cumulativeByYear.at(-1) ?? 0).toLocaleString("en-GB")}.`}
+              caption="Cumulative ownership cost by year"
+              columns={["Year", "Petrol or diesel", "Electric"]}
+              rows={result.ice.cumulativeByYear.map((v, i) => [i + 1, "£" + Math.round(v).toLocaleString("en-GB"), "£" + Math.round(result.ev.cumulativeByYear[i]).toLocaleString("en-GB")])}
+            />
           </div>
           <div className="mt-2 flex flex-wrap items-center gap-5 text-xs font-semibold text-charcoal-700">
             <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-4 bg-charcoal-600" /> Petrol / diesel</span>

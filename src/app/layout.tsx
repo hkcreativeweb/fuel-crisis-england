@@ -4,6 +4,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PetitionPrompt } from "@/components/petition/PetitionPrompt";
 import { SkipLink } from "@/components/layout/SkipLink";
+import { shareImage } from "@/lib/metadata";
 import { siteConfig } from "@/lib/site-config";
 import "./globals.css";
 
@@ -31,11 +32,13 @@ export const metadata: Metadata = {
     siteName: siteConfig.fullBrand,
     locale: siteConfig.locale,
     type: "website",
+    images: [shareImage],
   },
   twitter: {
     card: "summary_large_image",
     title: siteConfig.fullBrand,
     description: siteConfig.description,
+    images: [shareImage],
   },
 };
 

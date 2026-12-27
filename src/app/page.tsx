@@ -11,6 +11,8 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getLatestUkWeeklyAverage } from "@/lib/data/desnz-weekly-prices";
 import { getPumpPriceBreakdowns } from "@/lib/data/current-fuel-prices";
+import { shareImage } from "@/lib/metadata";
+import { PriceDataJsonLd } from "@/components/seo/PriceDataJsonLd";
 import { siteConfig } from "@/lib/site-config";
 
 const description =
@@ -18,22 +20,24 @@ const description =
 
 export const metadata: Metadata = {
   title: {
-    absolute: `${siteConfig.fullBrand} | Fuel Prices, Savings and Accountability`,
+    absolute: `UK petrol and diesel prices this week | ${siteConfig.brandShort}`,
   },
   description,
   alternates: { canonical: "/" },
   openGraph: {
-    title: siteConfig.fullBrand,
+    title: "UK petrol and diesel prices this week",
     description,
     url: "/",
     siteName: siteConfig.fullBrand,
     locale: siteConfig.locale,
     type: "website",
+    images: [shareImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: siteConfig.fullBrand,
+    title: "UK petrol and diesel prices this week",
     description,
+    images: [shareImage],
   },
 };
 
@@ -47,6 +51,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <PriceDataJsonLd petrol={figures.petrol.current} diesel={figures.diesel.current} date={figures.petrol.lastUpdated} />
       <Hero />
       <section id="makeup" className="scroll-mt-24 bg-slate-50 py-10 sm:py-14">
         <Container>

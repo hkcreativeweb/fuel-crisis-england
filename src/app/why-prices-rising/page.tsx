@@ -11,7 +11,7 @@ import { priceFactors } from "@/lib/data/price-factors";
 import { PetitionBanner } from "@/components/petition/PetitionBanner";
 
 export const metadata: Metadata = pageMetadata("/why-prices-rising", {
-  title: "Why Do Fuel Prices Change?",
+  title: "Why do petrol and diesel prices change?",
   description: "A plain-English, fact-based explanation of the factors behind petrol and diesel prices: crude oil, refining, duty, VAT, exchange rates, and more.",
 });
 

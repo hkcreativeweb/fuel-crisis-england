@@ -18,7 +18,7 @@ import { getCurrentFuelPriceSnapshot, getHistoricalFuelPrices, getLatestUkWeekly
 import { formatDate } from "@/lib/utils";
 
 export const metadata: Metadata = pageMetadata("/fuel-prices", {
-  title: "Fuel Prices",
+  title: "UK petrol and diesel price history",
   description: "UK average petrol and diesel prices from official GOV.UK weekly statistics: current figures, a 12-month chart and a CSV download.",
 });
 

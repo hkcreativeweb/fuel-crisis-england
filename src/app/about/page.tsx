@@ -88,6 +88,24 @@ export default function AboutPage() {
           <p className="mt-6 text-xs font-bold uppercase tracking-[0.14em] text-slate-500">Data &bull; Context &bull; Transparency &bull; Public information</p>
       </PhotoBand>
 
+      <section id="who-runs-this" aria-labelledby="who-runs-this-title" className="scroll-mt-24 border-b border-slate-200 bg-white py-10">
+        <Container>
+          <h2 id="who-runs-this-title" className="text-xl font-extrabold text-navy-900">Who runs this site</h2>
+          <dl className="mt-4 grid max-w-3xl gap-4 text-sm leading-relaxed text-charcoal-700 sm:grid-cols-3">
+            {[
+              ["Who runs it", "Not yet published."],
+              ["Why it was set up", "Not yet published."],
+              ["How it is funded", "Not yet published."],
+            ].map(([term, detail]) => (
+              <div key={term}>
+                <dt className="font-bold text-navy-900">{term}</dt>
+                <dd>{detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </Container>
+      </section>
+
       {/* Quick answers */}
       <section aria-label="Quick answers" className="border-b border-slate-200 bg-slate-50 py-10 sm:py-12">
         <Container>

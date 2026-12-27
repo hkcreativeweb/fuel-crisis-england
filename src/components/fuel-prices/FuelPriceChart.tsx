@@ -2,6 +2,8 @@
 
 import { useId, useState } from "react";
 import type { FuelPricePoint } from "@/lib/types";
+import { ChartData } from "@/components/charts/ChartData";
+import { formatDate } from "@/lib/utils";
 import { DataStatusBadge } from "@/components/ui/DataStatusBadge";
 import { Alert } from "@/components/ui/Alert";
 
@@ -117,6 +119,12 @@ export function FuelPriceChart({ realData }: { realData: FuelPricePoint[] }) {
               </span>
             ) : null}
           </div>
+          <ChartData
+            summary={`Petrol went from ${data[0].petrolPencePerLitre.toFixed(1)}p to ${data[data.length - 1].petrolPencePerLitre.toFixed(1)}p and diesel from ${data[0].dieselPencePerLitre.toFixed(1)}p to ${data[data.length - 1].dieselPencePerLitre.toFixed(1)}p between ${formatDate(data[0].date)} and ${formatDate(data[data.length - 1].date)}.`}
+            caption="Petrol and diesel prices by month"
+            columns={["Week commencing", "Petrol (p/L)", "Diesel (p/L)"]}
+            rows={data.map((p) => [formatDate(p.date), p.petrolPencePerLitre.toFixed(1), p.dieselPencePerLitre.toFixed(1)])}
+          />
           <p className="mt-3 text-xs leading-relaxed text-charcoal-600">
             UK weekly average pump prices, pence per litre, one point per month (latest week in each month).
             Source: GOV.UK / DESNZ weekly road fuel prices.{" "}

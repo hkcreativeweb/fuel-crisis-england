@@ -40,6 +40,9 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Old share-image addresses, still referenced by links shared before.
+      { source: "/opengraph-image.jpg", destination: "/og", permanent: true },
+      { source: "/twitter-image.jpg", destination: "/og", permanent: true },
       {
         source: "/live-fuel-prices",
         destination: "/latest-fuel-prices",
