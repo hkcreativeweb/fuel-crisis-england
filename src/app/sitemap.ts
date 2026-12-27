@@ -25,6 +25,7 @@ const routes = [
   "/petition",
   "/resources",
   "/sources",
+  "/corrections",
   "/about",
   "/contact",
   "/accessibility",

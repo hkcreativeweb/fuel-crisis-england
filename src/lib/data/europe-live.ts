@@ -1,3 +1,4 @@
+import { dutyFactOn } from "@/lib/data/policy-facts";
 import "server-only";
 
 import { inflateRawSync } from "node:zlib";
@@ -28,7 +29,6 @@ import {
 const BULLETIN_PAGE = "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en";
 const BOE_URL = "https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp";
 const KEY = "fce:europe:latest";
-const UK_DUTY_PENCE = 52.95;
 
 export type EuropeData = {
   prices: CountryFuelPrice[];
@@ -226,7 +226,7 @@ export async function buildEuropeData(): Promise<EuropeData> {
   const [fx, ukRows] = await Promise.all([gbpToEur(dataDate), fetchDesnzWeeklyRows(true)]);
   const ukRow = [...ukRows].reverse().find((r) => r.date <= dataDate);
   if (!ukRow || Date.parse(dataDate) - Date.parse(ukRow.date) > 8 * 86_400_000) throw new Error("No GOV.UK week matches the Oil Bulletin week");
-  const ukDuty = (UK_DUTY_PENCE / 100) * fx.rate;
+  const ukDuty = (dutyFactOn(dataDate).value / 100) * fx.rate;
   const ukBreakdown = (pence: number): FuelTaxBreakdown => {
     const total = (pence / 100) * fx.rate;
     const vatEUR = total - total / 1.2;

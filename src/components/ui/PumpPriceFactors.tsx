@@ -1,26 +1,25 @@
+import { dutyFactOn, nextDutyNote, fuelDutyCurrent, vatOnFuel } from "@/lib/data/policy-facts";
 import { ContentTag } from "@/components/ui/ContentTag";
 import { BudgetNote } from "@/components/ui/BudgetNote";
-import { fuelDutyTimeline } from "@/lib/data/fuel-duty-timeline";
-import { formatDate, cn } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
-const DUTY_SOURCE = "https://www.gov.uk/government/publications/amended-fuel-duty-rates-for-2026-to-2027/amended-fuel-duty-rates-2026-to-2027";
-const VAT_SOURCE = "https://www.gov.uk/vat-rates";
+const DUTY_SOURCE = fuelDutyCurrent.sourceUrl;
+const VAT_SOURCE = vatOnFuel.sourceUrl;
 
 type Factor = { title: string; who: "government" | "market"; lines: string[]; more: string };
 
 /** Fuel Duty as it stands today, read from the same dated timeline as the rest of the site so it cannot drift. */
 function dutyFactor(): Factor {
   const today = new Date().toISOString().slice(0, 10);
-  const dated = fuelDutyTimeline.filter((e) => e.ratePencePerLitre !== null).sort((a, b) => a.date.localeCompare(b.date));
-  const current = [...dated].reverse().find((e) => e.date <= today);
-  const next = dated.find((e) => e.date > today);
+  const duty = dutyFactOn(today);
+  const next = nextDutyNote(today);
   return {
     title: "Fuel Duty",
     who: "government",
     lines: [
       "A flat tax charged per litre, set by government.",
-      current ? `${current.ratePencePerLitre}p a litre now.` : "Rate set by government.",
-      ...(next ? [`Scheduled: ${next.ratePencePerLitre}p from ${formatDate(next.date)}.`] : []),
+      `${duty.value}p a litre now.`,
+      ...(next ? [`Next change: ${next}.`] : []),
     ],
     more: "Fuel Duty is charged per litre whatever the price, so it is a larger share of the pump price when fuel is cheap and a smaller share when fuel is dear.",
   };
@@ -100,7 +99,7 @@ export function PumpPriceFactors({ id = "pump-price-factors" }: { id?: string })
       </p>
 
       <p className="mt-3 text-xs leading-relaxed text-charcoal-600">
-        Sources: <ExtLink href={DUTY_SOURCE}>GOV.UK, Amended Fuel Duty rates 2026 to 2027</ExtLink> · <ExtLink href={VAT_SOURCE}>GOV.UK, VAT rates</ExtLink>. Fuel Duty is scheduled to rise to 55.95p on 1 January 2027 and 57.95p on 1 March 2027 under current legislation; final rates are to be confirmed at Budget 2026.
+        Sources: <ExtLink href={DUTY_SOURCE}>legislation.gov.uk, SI 2026/1299</ExtLink> · <ExtLink href={VAT_SOURCE}>GOV.UK, VAT rates</ExtLink>.
       </p>
       <BudgetNote className="mt-2" />
     </div>

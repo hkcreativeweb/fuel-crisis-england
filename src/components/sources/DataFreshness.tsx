@@ -75,7 +75,7 @@ export async function DataFreshness() {
     },
     {
       dataset: "Europe comparison (EU-27)",
-      method: "manual",
+      method: europe.automatic ? "automatic" : "manual",
       dateLabel: `Week of ${date(europeFuelPriceSource.dataDate)}, retrieved ${date(europeFuelPriceSource.publishedDate)}`,
       source: europeFuelPriceSource.name,
       url: europeFuelPriceSource.url,

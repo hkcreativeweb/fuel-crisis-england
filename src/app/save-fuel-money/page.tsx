@@ -18,6 +18,7 @@ import { DontPayMoreSection } from "@/components/save-money/DontPayMoreSection";
 import { MaintenanceChecklist } from "@/components/save-money/MaintenanceChecklist";
 import { CartoonPanel } from "@/components/home/CartoonPanel";
 import { imageCredits } from "@/lib/data/image-credits";
+import { getLatestUkWeeklyAverage } from "@/lib/data/desnz-weekly-prices";
 
 export const metadata: Metadata = pageMetadata("/save-fuel-money", {
   title: "Save Fuel. Save Money.",
@@ -26,7 +27,8 @@ export const metadata: Metadata = pageMetadata("/save-fuel-money", {
 
 const credit = imageCredits["hero-petrol-station"];
 
-export default function SaveMoneyPage() {
+export default async function SaveMoneyPage() {
+  const { figures } = await getLatestUkWeeklyAverage();
   return (
     <>
       <section className="relative overflow-hidden bg-navy-950 py-16 sm:py-20">
@@ -92,7 +94,7 @@ export default function SaveMoneyPage() {
       <section className="bg-slate-50 py-16 sm:py-20">
         <Container>
           <SectionHeading eyebrow="See it in numbers" title="How much could you save?" description="Compare your current driving against a more efficient scenario you choose." className="mb-10" />
-          <PersonalSavingsCalculator />
+          <PersonalSavingsCalculator prices={{ petrol: figures.petrol.current, diesel: figures.diesel.current }} />
         </Container>
       </section>
 

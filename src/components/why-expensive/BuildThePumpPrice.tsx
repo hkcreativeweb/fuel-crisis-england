@@ -1,10 +1,11 @@
 "use client";
 
+import { dutyFactOn, vatOnFuel } from "@/lib/data/policy-facts";
 import { useState } from "react";
 import { calculatePumpPriceModel } from "@/lib/calculator/pump-price-model";
 import { formatPencePerLitre } from "@/lib/utils";
 
-const DEFAULTS = { wholesalePence: 75.8, dutyPence: 52.95, vatPercent: 20, retailerMarginPence: 11.3 };
+const DEFAULTS = { wholesalePence: 75.8, dutyPence: dutyFactOn(new Date().toISOString().slice(0, 10)).value, vatPercent: vatOnFuel.value, retailerMarginPence: 11.3 };
 
 function SliderRow({
   label,

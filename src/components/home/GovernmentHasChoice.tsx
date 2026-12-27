@@ -16,8 +16,7 @@ export function GovernmentHasChoice() {
   const today = new Date().toISOString().slice(0, 10);
   const dated = fuelDutyTimeline.filter((e) => e.ratePencePerLitre !== null).sort((a, b) => a.date.localeCompare(b.date));
   const current = [...dated].reverse().find((e) => e.date <= today);
-  const confirmed = dated.filter((e) => e.date > today);
-  const intention = fuelDutyTimeline.find((e) => e.status === "proposed");
+  const announced = dated.filter((e) => e.date > today);
 
   const columns = [
     current && {
@@ -32,11 +31,11 @@ export function GovernmentHasChoice() {
       ),
       source: current,
     },
-    confirmed.length > 0 && {
-      label: "Scheduled changes (final rates to be confirmed at Budget 2026)",
+    announced.length > 0 && {
+      label: "Announced at Budget 2026, not yet law",
       body: (
         <ul className="space-y-1">
-          {confirmed.map((e) => (
+          {announced.map((e) => (
             <li key={e.id} className="text-white">
               <strong className="text-xl tabular-nums">{e.ratePencePerLitre}p/L</strong>{" "}
               <span className="text-sm text-slate-300">from {formatDate(e.date)}</span>
@@ -44,12 +43,7 @@ export function GovernmentHasChoice() {
           ))}
         </ul>
       ),
-      source: confirmed[0],
-    },
-    intention && {
-      label: "Policy intention — not yet law",
-      body: <p className="text-sm leading-relaxed text-slate-300">{intention.title}. No confirmed rate exists yet.</p>,
-      source: intention,
+      source: announced[0],
     },
   ].filter((c) => !!c);
 
@@ -59,11 +53,11 @@ export function GovernmentHasChoice() {
         <SectionHeading
           tone="dark"
           eyebrow="Policy"
-          title="Fuel Duty: what is in force, and what is only scheduled?"
-          description="Fuel Duty is a fixed tax per litre, set by government. Below: what is in force, what is scheduled under current legislation (final rates to be confirmed at Budget 2026), and what is only a stated intention."
+          title="Fuel Duty: what is in force, and what is only announced?"
+          description="Fuel Duty is a fixed tax per litre, set by government. Below: the rate in force, and the change that has been announced but is not yet law."
         />
 
-        <div className="mt-10 grid gap-4 md:grid-cols-3">
+        <div className="mt-10 grid gap-4 md:grid-cols-2">
           {columns.map((col) => (
             <div key={col.label} className="flex flex-col rounded border border-white/15 p-5">
               <p className="text-xs font-bold uppercase tracking-[0.12em] text-petrol-300">{col.label}</p>

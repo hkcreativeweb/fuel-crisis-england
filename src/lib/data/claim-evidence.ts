@@ -1,3 +1,4 @@
+import { dutyFactOn, mostlyTaxWording, nextDutyNote } from "@/lib/data/policy-facts";
 import "server-only";
 
 import type { ClaimEvidence } from "@/components/faq/ClaimChecker";
@@ -18,20 +19,17 @@ export async function getClaimEvidence(): Promise<ClaimEvidence[]> {
   const petrol = figures.petrol.current;
   const today = new Date().toISOString().slice(0, 10);
   const dated = fuelDutyTimeline.filter((e) => e.ratePencePerLitre !== null).sort((a, b) => a.date.localeCompare(b.date));
-  const duty = [...dated].reverse().find((e) => e.date <= today);
-  const dutyRate = duty?.ratePencePerLitre ?? 0;
+  const duty = dutyFactOn(today);
+  const dutyRate = duty.value;
   const vat = petrol / 6; // 20% VAT is one-sixth of a VAT-inclusive price
-  const taxShare = Math.round(((dutyRate + vat) / petrol) * 100);
-  const upcoming = dated.filter((e) => e.date > today && e.ratePencePerLitre !== dutyRate);
+  const nextDuty = nextDutyNote(today);
   // When the current rate first took effect, and what it replaced (a cut or a rise).
-  const sinceIndex = (() => {
-    let i = dated.indexOf(duty!);
-    while (i > 0 && dated[i - 1].ratePencePerLitre === dutyRate) i--;
-    return i;
-  })();
+  let sinceIndex = dated.findIndex((e) => e.ratePencePerLitre === dutyRate);
+  if (sinceIndex < 0) sinceIndex = dated.length - 1;
   const since = dated[sinceIndex];
   const previousRate = sinceIndex > 0 ? dated[sinceIndex - 1].ratePencePerLitre : null;
   const diesel = figures.diesel.current;
+  const tax = mostlyTaxWording(petrol, diesel, today);
 
   const { prices: europeFuelPrices, source: europeFuelPriceSource } = await getEuropeData();
   const byPetrol = [...europeFuelPrices].sort((a, b) => b.petrol.totalEUR - a.petrol.totalEUR);
@@ -53,9 +51,8 @@ export async function getClaimEvidence(): Promise<ClaimEvidence[]> {
         { label: "Fuel Duty", value: `${dutyRate}p` },
         { label: "VAT (calculated)", value: `${vat.toFixed(1)}p` },
       ],
-      shows: `Tax is about ${taxShare}% of the average petrol price: close to half, but not most of it.`,
-      context:
-`Fuel Duty is a fixed amount per litre, so its share falls when pump prices rise and grows when they fall. VAT is always one-sixth of the pump price. Diesel is ${diesel.toFixed(1)}p, so tax is about ${Math.round(((dutyRate + diesel / 6) / diesel) * 100)}% of a diesel litre.`,
+      shows: tax.shows,
+      context: tax.context,
       date: `${weekLabel}; Fuel Duty rate in force`,
       source: { name: desnzWeeklySource.name, url: desnzWeeklySource.url },
     },
@@ -65,16 +62,15 @@ export async function getClaimEvidence(): Promise<ClaimEvidence[]> {
       figures: [
         { label: "Current rate", value: `${dutyRate}p` },
         ...(previousRate !== null ? [{ label: "Previous rate", value: `${previousRate}p` }] : []),
-        ...upcoming.slice(0, 1).map((e) => ({ label: `From ${formatDate(e.date)}`, value: `${e.ratePencePerLitre}p` })),
       ],
       shows: `Fuel Duty has been ${dutyRate}p a litre since ${since ? formatDate(since.date) : "its last change"}${
         previousRate !== null ? `, when it was ${previousRate > dutyRate ? "cut" : "raised"} from ${previousRate}p` : ""
       }. It has not changed since.${
-        upcoming.length ? ` Increases are scheduled under current legislation (final rates to be confirmed at Budget 2026): ${upcoming.map((e) => `${e.ratePencePerLitre}p from ${formatDate(e.date)}`).join(", then ")}.` : ""
+        nextDuty ? ` A rise has been announced: ${nextDuty}.` : ""
       }`,
       context: "Whether a rate is current, scheduled or only proposed is labelled on the full Fuel Duty timeline.",
-      date: duty ? duty.title : "Current rate",
-      source: { name: duty?.source ?? "GOV.UK", url: duty?.sourceUrl ?? "https://www.gov.uk" },
+      date: "Current rate",
+      source: { name: duty.source, url: duty.sourceUrl },
     },
     {
       id: "most-expensive-in-europe",

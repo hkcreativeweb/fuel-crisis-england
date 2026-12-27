@@ -1,3 +1,4 @@
+import { fuelDutyCurrent, fuelDutyJuly2027, longDate } from "@/lib/data/policy-facts";
 import type { PolicyControlArea } from "@/lib/types";
 
 export const policyControlAreas: PolicyControlArea[] = [
@@ -5,10 +6,10 @@ export const policyControlAreas: PolicyControlArea[] = [
     title: "Fuel Duty",
     whatItIs: "A fixed tax charged per litre on petrol and diesel, set by the UK Government.",
     whoControlsIt: "HM Treasury sets the rate. Changes are typically announced at a Budget or Autumn Statement and require legislation.",
-    whatHasHappened: "The rate has been held or cut in recent years, including a temporary 5p/litre cut introduced in March 2022 and subsequently extended. GOV.UK has also published scheduled future increases, with final rates to be confirmed at Budget 2026.",
-    currentPolicy: "52.95 pence per litre, with increases scheduled under current legislation to 55.95p from January 2027 and 57.95p from March 2027. Final rates are to be confirmed at Budget 2026.",
-    source: "GOV.UK: Amended Fuel Duty rates: 2026 to 2027",
-    sourceUrl: "https://www.gov.uk/government/publications/amended-fuel-duty-rates-for-2026-to-2027/amended-fuel-duty-rates-2026-to-2027",
+    whatHasHappened: "The rate has been held or cut in recent years, including a temporary 5p/litre cut introduced in March 2022 and subsequently extended. Budget 2026 kept the cut until mid-2027 and announced a later rise.",
+    currentPolicy: `${fuelDutyCurrent.value} pence per litre until ${longDate(fuelDutyCurrent.end!)}. A rise to ${fuelDutyJuly2027.value}p from ${longDate(fuelDutyJuly2027.start)} has been announced and is not yet law.`,
+    source: fuelDutyCurrent.source,
+    sourceUrl: fuelDutyCurrent.sourceUrl,
   },
   {
     title: "VAT",

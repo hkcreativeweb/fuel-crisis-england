@@ -8,7 +8,6 @@ import type { FuelType } from "@/lib/types";
 const DEFAULTS = {
   milesPerWeek: 150,
   mpg: 40,
-  pencePerLitre: 168,
   weeks: 52,
   reductionPercent: 10,
 };
@@ -55,11 +54,11 @@ function Field({
   );
 }
 
-export function PersonalSavingsCalculator() {
+export function PersonalSavingsCalculator({ prices }: { prices: Record<FuelType, number> }) {
   const [fuel, setFuel] = useState<FuelType>("petrol");
   const [milesPerWeek, setMilesPerWeek] = useState(DEFAULTS.milesPerWeek);
   const [mpg, setMpg] = useState(DEFAULTS.mpg);
-  const [pencePerLitre, setPencePerLitre] = useState(DEFAULTS.pencePerLitre);
+  const [pencePerLitre, setPencePerLitre] = useState(Math.round(prices.petrol * 10) / 10);
   const [weeks, setWeeks] = useState(DEFAULTS.weeks);
   const [reductionPercent, setReductionPercent] = useState(DEFAULTS.reductionPercent);
 
@@ -75,7 +74,10 @@ export function PersonalSavingsCalculator() {
           <button
             key={f}
             type="button"
-            onClick={() => setFuel(f)}
+            onClick={() => {
+              setFuel(f);
+              setPencePerLitre(Math.round(prices[f] * 10) / 10);
+            }}
             aria-pressed={fuel === f}
             className={cn("flex-1 rounded-full px-4 py-2 transition-colors", fuel === f ? "bg-white text-navy-900 shadow-sm" : "text-charcoal-600")}
           >

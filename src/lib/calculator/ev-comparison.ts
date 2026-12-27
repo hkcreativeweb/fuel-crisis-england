@@ -118,12 +118,13 @@ export const evComparisonDefaults = {
   mpg: 45,
   iceMaintenancePerYear: 500,
   iceInsurancePerYear: 650,
-  iceTaxPerYear: 190,
+  iceTaxPerYear: vedStandard.value,
   kwhPer100Miles: 30,
   homeElecPricePerKwh: 27,
   publicElecPricePerKwh: 60,
   homeChargingPercent: 80,
   evMaintenancePerYear: 300,
   evInsurancePerYear: 700,
-  evTaxPerYear: 10,
-};
+  evTaxPerYear: vedStandard.value,
+};import { vedStandard } from "@/lib/data/policy-facts";
+

@@ -1,3 +1,4 @@
+import { budget2026, fuelDutyCurrent, fuelDutyJuly2027, longDate } from "@/lib/data/policy-facts";
 import type { FuelDutyPolicyEvent } from "@/lib/types";
 
 const SPRING_STATEMENT_2022 =
@@ -86,51 +87,39 @@ export const fuelDutyTimeline: FuelDutyPolicyEvent[] = [
     verified: true,
   },
   {
-    id: "2026-current",
+    id: "2026-06-extension",
     date: "2026-06-15",
-    status: "current",
-    title: "Current rate, extended to 31 December 2026",
+    status: "previous",
+    title: "Cut extended to 31 December 2026",
     description:
-      "A statutory instrument (SI 2026/555) cancelled the previously scheduled September and December 2026 increases and extended the 52.95p rate to run through 31 December 2026.",
-    ratePencePerLitre: 52.95,
+      "A statutory instrument (SI 2026/555) cancelled the previously scheduled September and December 2026 increases and extended the rate to 31 December 2026. The rate did not change.",
+    ratePencePerLitre: fuelDutyCurrent.value,
     source: "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Amendment) Order 2026 (SI 2026/555)",
     sourceUrl: SI_2026_555,
     verified: true,
   },
   {
-    id: "2027-01-announced",
-    date: "2027-01-01",
-    status: "announced",
-    title: "Scheduled rate change: 1 January 2027 (final rate to be confirmed at Budget 2026)",
+    id: "2026-current",
+    date: "2026-12-09",
+    status: "current",
+    title: `Budget 2026: cut extended to ${longDate(fuelDutyCurrent.end!)}`,
     description:
-      "Under the current legislative default the rate rises to 55.95 pence per litre from this date, a partial unwinding of the 2022 cut. GOV.UK says the government will confirm final rates at Budget 2026, so this is a scheduled rate, not a final one.",
-    ratePencePerLitre: 55.95,
-    source: "GOV.UK, Amended Fuel Duty rates: 2026 to 2027",
-    sourceUrl: AMENDED_RATES_2026_27,
+      `Budget 2026 cancelled the increases that had been planned for January and March 2027. SI 2026/1299 keeps the rate in place until ${longDate(fuelDutyCurrent.end!)}. The rate has not changed since ${longDate(fuelDutyCurrent.start)}.`,
+    ratePencePerLitre: fuelDutyCurrent.value,
+    source: fuelDutyCurrent.source,
+    sourceUrl: fuelDutyCurrent.sourceUrl,
     verified: true,
   },
   {
-    id: "2027-03-announced",
-    date: "2027-03-01",
+    id: "2027-07-announced",
+    date: fuelDutyJuly2027.start,
     status: "announced",
-    title: "Scheduled rate change: 1 March 2027 (final rate to be confirmed at Budget 2026)",
+    title: `Announced rise: ${longDate(fuelDutyJuly2027.start)} (not yet law)`,
     description:
-      "Under the current legislative default the rate rises to 57.95 pence per litre from this date, a full return to the rate that applied before the March 2022 cut. As above, the government says final rates will be confirmed at Budget 2026.",
-    ratePencePerLitre: 57.95,
-    source: "GOV.UK, Amended Fuel Duty rates: 2026 to 2027",
-    sourceUrl: AMENDED_RATES_2026_27,
-    verified: true,
-  },
-  {
-    id: "2027-04-proposed",
-    date: "2027-04-01",
-    status: "proposed",
-    title: "Possible return to RPI-linked uprating",
-    description:
-      "The Government has stated an intention to resume RPI-linked (inflation-linked) annual increases from this point. This is a stated policy intention only. It is not yet set in legislation, and no confirmed rate exists for this or any later date.",
-    ratePencePerLitre: null,
-    source: "HM Treasury Budget statements (policy intention, not yet legislated)",
-    sourceUrl: AMENDED_RATES_2026_27,
+      "Announced at Budget 2026: the temporary 5p cut ends and the rate is increased in line with Retail Prices Index inflation. The government has said it will legislate; until that is passed this is not law.",
+    ratePencePerLitre: fuelDutyJuly2027.value,
+    source: budget2026.source,
+    sourceUrl: budget2026.sourceUrl,
     verified: true,
   },
 ];
@@ -189,17 +178,3 @@ export const fuelDutyHistoricalEvents: FuelDutyPolicyEvent[] = [
   { id: "hist-2010-10", date: "2010-10-04", status: "previous", title: "October 2010", description: "Rate increase.", ratePencePerLitre: 58.19, source: "GOV.UK/DESNZ weekly road fuel prices (first weekly report at this rate)", sourceUrl: DESNZ_WEEKLY, verified: true },
   { id: "hist-2011-01", date: "2011-01-03", status: "previous", title: "January 2011", description: "Rate increase, the peak rate before the 2011 Budget cut below.", ratePencePerLitre: 58.95, source: "GOV.UK/DESNZ weekly road fuel prices (first weekly report at this rate)", sourceUrl: DESNZ_WEEKLY, verified: true },
 ];
-
-/**
- * Budget 2026, the event at which the government says it will confirm final Fuel Duty rates. The date comes from the
- * Chancellor's letter to the Treasury Committee (HM Treasury, published 31 July 2026). Update `held` and the rates above
- * only after the published Budget decision has been checked on GOV.UK.
- */
-export const budget2026 = {
-  date: "2026-10-28",
-  checked: "2026-10-11",
-  held: false,
-  source: "HM Treasury: Chancellor letter to the Treasury Select Committee, Budget 2026 date (31 July 2026)",
-  sourceUrl: "https://www.gov.uk/government/publications/chancellor-letter-to-the-treasury-select-committee-tsc-budget-2026-date",
-  ratesSourceUrl: "https://www.gov.uk/government/publications/amended-fuel-duty-rates-for-2026-to-2027/amended-fuel-duty-rates-2026-to-2027",
-};

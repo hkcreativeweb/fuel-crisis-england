@@ -1,10 +1,9 @@
+import { dutyFactOn, dutyStatement } from "@/lib/data/policy-facts";
 import "server-only";
 
 import { getLatestUkWeeklyAverage, desnzWeeklySource } from "@/lib/data/desnz-weekly-prices";
-import { fuelDutyTimeline } from "@/lib/data/fuel-duty-timeline";
 import { cmaMarginPoints, cmaMarginSource } from "@/lib/data/cma-margins";
 import { fuelDutyReceiptsFullYear } from "@/lib/data/hmrc-receipts";
-import { formatDate } from "@/lib/utils";
 
 export type MPTopic = {
   id: string;
@@ -24,9 +23,7 @@ export type MPTopic = {
 export async function getMPTopics(): Promise<MPTopic[]> {
   const { figures } = await getLatestUkWeeklyAverage();
   const today = new Date().toISOString().slice(0, 10);
-  const dated = fuelDutyTimeline.filter((e) => e.ratePencePerLitre !== null).sort((a, b) => a.date.localeCompare(b.date));
-  const duty = [...dated].reverse().find((e) => e.date <= today);
-  const upcoming = dated.filter((e) => e.date > today && e.ratePencePerLitre !== duty?.ratePencePerLitre);
+  const duty = dutyFactOn(today);
   const margins = [...cmaMarginPoints].reverse().find((p) => p.supermarketsPencePerLitre !== null && p.nonSupermarketsPencePerLitre !== null);
   const week = figures.petrol.dataPeriod.charAt(0).toLowerCase() + figures.petrol.dataPeriod.slice(1);
 
@@ -34,14 +31,10 @@ export async function getMPTopics(): Promise<MPTopic[]> {
     {
       id: "fuel-duty",
       label: "Fuel Duty",
-      fact: duty
-        ? `Fuel Duty is currently ${duty.ratePencePerLitre}p a litre${
-            upcoming.length ? `, and is due to change to ${upcoming.map((e) => `${e.ratePencePerLitre}p from ${formatDate(e.date)}`).join(" and ")}` : ""
-          }. HMRC reports Fuel Duty receipts of about £${fuelDutyReceiptsFullYear.amountGBP} billion in the ${fuelDutyReceiptsFullYear.periodLabel.toLowerCase()}.`
-        : null,
+      fact: `${dutyStatement(today)} HMRC reports Fuel Duty receipts of about £${fuelDutyReceiptsFullYear.amountGBP} billion in the ${fuelDutyReceiptsFullYear.periodLabel.toLowerCase()}.`,
       question:
-        "What is the Government's assessment of the effect of Fuel Duty, including any scheduled changes, on households and businesses in this constituency?",
-      source: duty ? { name: duty.source, url: duty.sourceUrl } : null,
+        "What is the Government's assessment of the effect of Fuel Duty, including any announced changes, on households and businesses in this constituency?",
+      source: { name: duty.source, url: duty.sourceUrl },
     },
     {
       id: "vat",

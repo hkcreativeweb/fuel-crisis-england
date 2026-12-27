@@ -1,3 +1,4 @@
+import { fuelDutyCurrent, longDate } from "@/lib/data/policy-facts";
 import type { DataStatusLabel, FuelType } from "@/lib/types";
 import type { WeeklyFigure } from "@/lib/data/hero-fuel-snapshot";
 
@@ -50,14 +51,14 @@ export const liveIndicators: LiveIndicator[] = [
   {
     id: "fuel-duty",
     label: "Fuel Duty rate",
-    value: "52.95",
+    value: String(fuelDutyCurrent.value),
     unit: "pence/litre",
     status: "current",
-    lastUpdated: "2026-06-15",
-    dataPeriod: "Current rate, in force since 15 June 2026",
+    lastUpdated: fuelDutyCurrent.checked,
+    dataPeriod: `Current rate, unchanged since ${longDate(fuelDutyCurrent.start)}`,
     geography: "UK",
-    source: "GOV.UK, Amended Fuel Duty rates: 2026 to 2027",
-    sourceUrl: "https://www.gov.uk/government/publications/amended-fuel-duty-rates-for-2026-to-2027/amended-fuel-duty-rates-2026-to-2027",
+    source: fuelDutyCurrent.source,
+    sourceUrl: fuelDutyCurrent.sourceUrl,
   },
   {
     id: "vat-rate",

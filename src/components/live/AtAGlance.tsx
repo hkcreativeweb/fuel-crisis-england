@@ -1,8 +1,8 @@
+import { dutyFactOn, nextDutyNote } from "@/lib/data/policy-facts";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { getCurrentFuelPrices } from "@/lib/data/current-fuel-prices";
-import { fuelDutyTimeline } from "@/lib/data/fuel-duty-timeline";
 import { liveIndicators } from "@/lib/data/live-snapshot";
 import { shortSource } from "@/lib/source-label";
 import { formatDate } from "@/lib/utils";
@@ -48,9 +48,8 @@ function Move({ delta }: { delta: number | null }) {
 export async function AtAGlance() {
   const prices = await getCurrentFuelPrices();
   const today = new Date().toISOString().slice(0, 10);
-  const dated = fuelDutyTimeline.filter((e) => e.ratePencePerLitre !== null).sort((a, b) => a.date.localeCompare(b.date));
-  const duty = [...dated].reverse().find((e) => e.date <= today);
-  const nextDuty = dated.find((e) => e.date > today && e.ratePencePerLitre !== duty?.ratePencePerLitre);
+  const duty = dutyFactOn(today);
+  const nextDuty = nextDutyNote(today);
   const vat = liveIndicators.find((i) => i.id === "vat-rate");
 
   const pump = [
@@ -109,24 +108,24 @@ export async function AtAGlance() {
         </div>
 
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          {duty ? (
+          {(
             <article aria-label="Fuel Duty rate" className="rounded border border-slate-200 bg-white p-5">
               <div className="flex items-center justify-between gap-3">
                 <h3 className="text-sm font-bold text-navy-900">Fuel Duty</h3>
                 <StatusBadge status="current" />
               </div>
               <p className="mt-2 text-2xl font-extrabold tabular-nums text-navy-900">
-                {duty.ratePencePerLitre}
+                {duty.value}
                 <span className="ml-1 text-sm font-bold text-charcoal-500">p/L</span>
               </p>
               <p className="mt-1 text-xs text-charcoal-600">
-                {nextDuty ? `Next scheduled change: ${nextDuty.ratePencePerLitre}p from ${formatDate(nextDuty.date)} (final rate to be confirmed at Budget 2026).` : "No further change currently scheduled."}
+                Unchanged since {formatDate(duty.start)}. {nextDuty ? `Next change: ${nextDuty}.` : "No further change announced."}
               </p>
               <p className="mt-1 text-xs text-charcoal-600">
                 Source: <Source name={duty.source} url={duty.sourceUrl} />
               </p>
             </article>
-          ) : null}
+          )}
           {vat ? (
             <article aria-label="VAT rate on fuel" className="rounded border border-slate-200 bg-white p-5">
               <div className="flex items-center justify-between gap-3">

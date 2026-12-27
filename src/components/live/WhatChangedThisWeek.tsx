@@ -1,3 +1,4 @@
+import { dutyFactOn } from "@/lib/data/policy-facts";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CopyFigure } from "@/components/ui/CopyFigure";
@@ -54,7 +55,7 @@ export async function WhatChangedThisWeek() {
   // Chosen by date rather than by status label, so a confirmed change becomes "current" on the day it takes effect.
   const today = new Date().toISOString().slice(0, 10);
   const dated = fuelDutyTimeline.filter((e) => e.ratePencePerLitre !== null).sort((a, b) => a.date.localeCompare(b.date));
-  const duty = [...dated].reverse().find((e) => e.date <= today);
+  const duty = dutyFactOn(today);
   const vat = liveIndicators.find((i) => i.id === "vat-rate");
   // Did Fuel Duty change during the week being compared? Checked against the timeline, not assumed.
   const weekStart = new Date(`${figures.petrol.lastUpdated}T00:00:00Z`);
@@ -82,10 +83,10 @@ export async function WhatChangedThisWeek() {
     ...(duty
       ? [{
           label: "Fuel Duty",
-          value: `${duty.ratePencePerLitre}p/L`,
-          change: dutyChanged ? `Changed on ${formatDate(duty.date)}` : "Unchanged",
+          value: `${duty.value}p/L`,
+          change: dutyChanged ? `Changed on ${formatDate(duty.start)}` : "Unchanged",
           direction: dutyChanged ? null : ("same" as const),
-          date: `In force since ${formatDate(duty.date)}`,
+          date: `Unchanged since ${formatDate(duty.start)}`,
           status: "current" as const,
           source: { name: duty.source, url: duty.sourceUrl },
         }]

@@ -1,11 +1,11 @@
-import { fuelDutyTimeline } from "@/lib/data/fuel-duty-timeline";
+import { dutyFactOn, vatOnFuel } from "@/lib/data/policy-facts";
 import { fuelDutyReceiptsFullYear } from "@/lib/data/hmrc-receipts";
 import type { PumpPriceBreakdown } from "@/lib/types";
 
-const currentDutyEvent = fuelDutyTimeline.find((e) => e.status === "current");
+const currentDuty = dutyFactOn(new Date().toISOString().slice(0, 10));
 
-export const currentDutyPencePerLitre = currentDutyEvent?.ratePencePerLitre ?? 52.95;
-export const currentVatPercent = 20;
+export const currentDutyPencePerLitre = currentDuty.value;
+export const currentVatPercent = vatOnFuel.value;
 
 /** The petrol split behind the simulator, calculated from the live central price (never typed in). */
 export type PumpBaseline = { wholesalePence: number; marginPence: number; totalPence: number; asOf: string };
@@ -27,8 +27,8 @@ const receiptsAmountGBPBillion = fuelDutyReceiptsFullYear.amountGBP ?? 0;
 export const impliedAnnualLitresTaxed = (receiptsAmountGBPBillion * 1_000_000_000) / (currentDutyPencePerLitre / 100);
 
 export const fiscalBaselineMeta = {
-  dutyAsOf: currentDutyEvent?.date ?? null,
-  dutySource: currentDutyEvent?.sourceUrl ?? null,
+  dutyAsOf: currentDuty.checked,
+  dutySource: currentDuty.sourceUrl,
   receiptsPeriodLabel: fuelDutyReceiptsFullYear.periodLabel,
   receiptsAmountGBPBillion,
   receiptsSourceUrl: fuelDutyReceiptsFullYear.sourceUrl,

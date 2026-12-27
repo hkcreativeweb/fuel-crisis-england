@@ -1,3 +1,4 @@
+import { dutyFactOn, nextDutyNote, fuelDutyCurrent } from "@/lib/data/policy-facts";
 import type { Metadata } from "next";
 import { IndependenceNotice } from "@/components/ui/IndependenceNotice";
 import { Container } from "@/components/ui/Container";
@@ -9,7 +10,6 @@ import { Alert } from "@/components/ui/Alert";
 import { PumpPriceBreakdownVisual } from "@/components/cost-of-living/PumpPriceBreakdownVisual";
 import { CopyTextButton, InterestForm, ShareButtons } from "@/components/take-action/TakeActionClient";
 import { getLatestUkWeeklyAverage, desnzWeeklySource } from "@/lib/data/desnz-weekly-prices";
-import { fuelDutyTimeline } from "@/lib/data/fuel-duty-timeline";
 import { trendArrow, trendDirection, type WeeklyFigure } from "@/lib/data/hero-fuel-snapshot";
 import { mpMessageTemplate, petitionPath, plannedProtest } from "@/lib/data/take-action-config";
 import { formatDate } from "@/lib/utils";
@@ -40,7 +40,7 @@ const demands = [
 
 const sources = [
   { name: "GOV.UK: Weekly road fuel prices (DESNZ)", url: "https://www.gov.uk/government/statistics/weekly-road-fuel-prices" },
-  { name: "GOV.UK: Fuel Duty rates", url: "https://www.gov.uk/government/publications/amended-fuel-duty-rates-for-2026-to-2027/amended-fuel-duty-rates-2026-to-2027" },
+  { name: "Fuel Duty: SI 2026/1299", url: fuelDutyCurrent.sourceUrl },
   { name: "UK Parliament: Find your MP", url: "https://members.parliament.uk/FindYourMP" },
   { name: "RAC Fuel Watch", url: "https://www.rac.co.uk/drive/advice/fuel-watch/" },
 ];
@@ -72,11 +72,9 @@ function ExternalIcon() {
 export default async function TakeActionPage() {
   const { figures, fromLiveSource } = await getLatestUkWeeklyAverage();
 
-  // Duty is picked by date, so a confirmed change becomes "current" on the day it takes effect.
   const today = new Date().toISOString().slice(0, 10);
-  const dated = fuelDutyTimeline.filter((e) => e.ratePencePerLitre !== null).sort((a, b) => a.date.localeCompare(b.date));
-  const duty = [...dated].reverse().find((e) => e.date <= today);
-  const nextDuty = dated.find((e) => e.date > today && e.ratePencePerLitre !== duty?.ratePencePerLitre);
+  const duty = dutyFactOn(today);
+  const nextDuty = nextDutyNote(today);
 
   return (
     <>
@@ -122,13 +120,13 @@ export default async function TakeActionPage() {
             <Card>
               <p className="text-xs font-bold uppercase tracking-wide text-charcoal-500">Fuel Duty rate</p>
               <p className="mt-2 text-3xl font-extrabold tabular-nums text-navy-900">
-                {duty?.ratePencePerLitre?.toFixed(2)}
+                {duty.value.toFixed(2)}
                 <span className="ml-1 text-base font-bold text-charcoal-500">p/litre</span>
               </p>
               <p className="mt-2 text-sm text-charcoal-700">
-                {nextDuty ? `Scheduled to change to ${nextDuty.ratePencePerLitre?.toFixed(2)}p from ${formatDate(nextDuty.date)} (final rate to be confirmed at Budget 2026).` : "No further change currently scheduled."}
+                {nextDuty ? `Next change: ${nextDuty}.` : "No further change announced."}
               </p>
-              <p className="mt-1 text-xs text-charcoal-500">In force since {duty ? formatDate(duty.date) : "—"}</p>
+              <p className="mt-1 text-xs text-charcoal-500">Rate unchanged since {formatDate(duty.start)}</p>
             </Card>
           </div>
           <FuelPricesUpdated className="mt-4" />

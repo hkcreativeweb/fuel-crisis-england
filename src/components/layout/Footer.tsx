@@ -41,6 +41,7 @@ const groups: { title: string; links: { label: string; href: string }[] }[] = [
       { label: "About", href: "/about" },
       { label: "Contact", href: "/contact" },
       { label: "Sources & methodology", href: "/sources" },
+      { label: "Corrections", href: "/corrections" },
       { label: "Resources & claim checker", href: "/resources" },
       { label: "Privacy", href: "/privacy" },
       { label: "Accessibility", href: "/accessibility" },

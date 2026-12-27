@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { calculateOwnership, evComparisonDefaults } from "@/lib/calculator/ev-comparison";
+import { evedElectric, longDate, vedStandard } from "@/lib/data/policy-facts";
 import { formatGBP, cn, formatDate } from "@/lib/utils";
 
 const YEAR_OPTIONS = [1, 3, 5, 8, 10];
@@ -252,6 +253,21 @@ export function EVComparisonCalculator({ petrolPence, petrolUpdated }: { petrolP
           </div>
         </div>
       </details>
+
+      <p className="mt-3 text-xs leading-relaxed text-charcoal-600">
+        Vehicle tax starts at the standard rate of £{vedStandard.value} a year, which applies from a car&apos;s second year to petrol, diesel and electric
+        cars registered since April 2017. First-year rates and the extra charge for expensive cars are not included. From {longDate(evedElectric.start)} an
+        announced pay-per-mile charge of {evedElectric.value}p a mile for electric cars (about £{Math.round((evedElectric.value * annualMileage) / 100)} a year at your
+        mileage) is <strong>not</strong> included in the totals below. Electricity prices, purchase prices, insurance and maintenance are example figures, not
+        official statistics: change them to your own.{" "}
+        <a href={vedStandard.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-petrol-600 underline underline-offset-2">
+          GOV.UK vehicle tax rates
+        </a>{" "}
+        ·{" "}
+        <a href={evedElectric.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-petrol-600 underline underline-offset-2">
+          HMRC on the mileage charge
+        </a>
+      </p>
 
       {/* Results */}
       <div className="mt-8 border-t border-slate-200 pt-8">

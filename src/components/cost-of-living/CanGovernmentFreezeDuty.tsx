@@ -1,10 +1,12 @@
 import { PolicyStatusBadge } from "@/components/ui/PolicyStatusBadge";
+import { fuelDutyJuly2027 } from "@/lib/data/policy-facts";
+import { formatDate } from "@/lib/utils";
 import { fuelDutyTimeline } from "@/lib/data/fuel-duty-timeline";
 import { ContentTag } from "@/components/ui/ContentTag";
 
 const current = fuelDutyTimeline.find((e) => e.status === "current");
 const previous = fuelDutyTimeline.find((e) => e.id === "pre-2022-base-rate");
-const announced = fuelDutyTimeline.find((e) => e.id === "2027-01-announced");
+const announced = fuelDutyTimeline.find((e) => e.id === "2027-07-announced");
 
 const explainerPoints = [
   "Fuel Duty is set by government policy, not by a fixed formula or natural law.",
@@ -32,7 +34,7 @@ export function CanGovernmentFreezeDuty() {
         <div className="rounded-md bg-sky-50 p-4">
           <PolicyStatusBadge status="announced" />
           <p className="mt-2 text-xl font-extrabold tabular-nums text-navy-900">{announced?.ratePencePerLitre?.toFixed(2)}p</p>
-          <p className="text-xs text-charcoal-600">Scheduled from 1 January 2027; final rate to be confirmed at Budget 2026</p>
+          <p className="text-xs text-charcoal-600">From {formatDate(fuelDutyJuly2027.start)}; announced at Budget 2026, not yet law</p>
         </div>
         <div className="rounded-md bg-petrol-50 p-4">
           <ContentTag type="campaign-commentary" />
