@@ -1,3 +1,4 @@
+import { FuelCrisisExplainer } from "@/components/home/FuelCrisisExplainer";
 import type { Metadata } from "next";
 import { IndependenceNotice } from "@/components/ui/IndependenceNotice";
 import { pageMetadata } from "@/lib/metadata";
@@ -392,6 +393,7 @@ export default function AboutPage() {
           </div>
         </Container>
       </section>
+      <FuelCrisisExplainer />
       <PetitionBanner variant="voice" tone="slate" />
     </>
   );

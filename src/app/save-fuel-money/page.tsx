@@ -1,3 +1,4 @@
+import { TwentyPoundsSection } from "@/components/home/TwentyPoundsSection";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 import Image from "next/image";
@@ -124,6 +125,7 @@ export default async function SaveMoneyPage() {
           </Expandable>
         </Container>
       </section>
+      <TwentyPoundsSection petrolPence={figures.petrol.current} dataPeriod={figures.petrol.dataPeriod} />
     </>
   );
 }

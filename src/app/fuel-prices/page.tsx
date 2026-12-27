@@ -1,3 +1,4 @@
+import { LatestFuelPrices } from "@/components/home/LatestFuelPrices";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 import { Container } from "@/components/ui/Container";
@@ -115,6 +116,7 @@ export default async function FuelPricesPage() {
           </div>
         </Container>
       </section>
+      <LatestFuelPrices />
     </>
   );
 }

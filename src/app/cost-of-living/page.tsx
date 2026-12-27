@@ -1,3 +1,4 @@
+import { ImpactSection } from "@/components/home/ImpactSection";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 import Image from "next/image";
@@ -68,6 +69,7 @@ export default async function ImpactPage() {
           </div>
         </Container>
       </section>
+      <ImpactSection />
       <PetitionBanner variant="cost" tone="slate" />
     </>
   );

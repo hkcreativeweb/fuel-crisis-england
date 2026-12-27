@@ -5,8 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { PROMPT_DELAY_MS, dismissPrompt, petitionSigned, promptDismissed, sessionStart } from "@/lib/petition-prompt";
 
-/** Pages where the invitation would be pointless or unwelcome: the petition itself and the admin screens. */
-const isQuietPage = (path: string) => path.startsWith("/petition") || path.startsWith("/admin");
+/** Pages where the invitation would be pointless or unwelcome: the petition itself, the homepage (which already asks) and the admin screens. */
+const isQuietPage = (path: string) => path === "/" || path.startsWith("/petition") || path.startsWith("/admin");
 
 /**
  * A small, non-blocking invitation to sign the petition once a visitor has been on the site for 60 seconds. One timer for

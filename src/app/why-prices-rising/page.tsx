@@ -1,3 +1,5 @@
+import { PriceChangeSummary } from "@/components/prices/PriceChangeSummary";
+import { TheBigQuestion } from "@/components/home/TheBigQuestion";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
@@ -9,7 +11,7 @@ import { priceFactors } from "@/lib/data/price-factors";
 import { PetitionBanner } from "@/components/petition/PetitionBanner";
 
 export const metadata: Metadata = pageMetadata("/why-prices-rising", {
-  title: "Why Are Prices Rising?",
+  title: "Why Do Fuel Prices Change?",
   description: "A plain-English, fact-based explanation of the factors behind petrol and diesel prices: crude oil, refining, duty, VAT, exchange rates, and more.",
 });
 
@@ -21,9 +23,16 @@ export default function WhyPricesRisingPage() {
           <SectionHeading as="h1"
             tone="dark"
             eyebrow="Understand the issue"
-            title="Why are fuel prices rising?"
+            title="Why do fuel prices change?"
             description="Petrol and diesel prices are shaped by a chain of factors, from global oil markets to the tax and margin added at the pump. Here's each one explained in plain English."
           />
+        </Container>
+      </section>
+
+      <section className="bg-slate-50 py-10">
+        <Container>
+          <SectionHeading eyebrow="Latest figures" title="What prices have done" className="mb-6" />
+          <PriceChangeSummary />
         </Container>
       </section>
 
@@ -70,6 +79,7 @@ export default function WhyPricesRisingPage() {
           </LinkButton>
         </Container>
       </section>
+      <TheBigQuestion />
       <PetitionBanner variant="cost" tone="slate" />
     </>
   );

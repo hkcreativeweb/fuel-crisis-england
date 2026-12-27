@@ -9,7 +9,7 @@ export type Faq = {
 export const faqs: Faq[] = [
   {
     category: "Prices",
-    question: "Why are petrol prices rising?",
+    question: "Why do petrol prices change?",
     answer:
       "Pump prices are shaped by several factors moving together: the global wholesale price of crude oil, refining costs, exchange rates (fuel is traded in US dollars), fuel duty, VAT, and distribution and retailer margins. See our Why Are Prices Rising? page for a full breakdown of each factor.",
   },

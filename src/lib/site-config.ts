@@ -77,7 +77,7 @@ export const navCategories: (NavCategory & { align?: "left" | "right" })[] = [
     href: "/why-is-fuel-expensive",
     items: [
       { label: "Why Is Fuel So Expensive?", href: "/why-is-fuel-expensive", description: "Each part of the pump price, from crude oil to VAT" },
-      { label: "Why Prices Are Rising", href: "/why-prices-rising", description: "The main factors behind recent price changes" },
+      { label: "Why Fuel Prices Change", href: "/why-prices-rising", description: "What has happened to prices, and the factors behind them" },
       { label: "Follow One Litre", href: "/why-is-fuel-expensive#one-litre", description: "The journey of a litre, stage by stage" },
       { label: "Crude Oil & Refining", href: "/why-is-fuel-expensive#refining", description: "Why crude oil isn't the same as petrol" },
       { label: "Wholesale vs Pump Prices", href: "/why-is-fuel-expensive#falls-slower", description: "Do pump prices rise faster than they fall?" },

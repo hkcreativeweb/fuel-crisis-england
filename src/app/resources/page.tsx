@@ -1,3 +1,5 @@
+import { FuelQuiz } from "@/components/home/FuelQuiz";
+import { getLatestUkWeeklyAverage } from "@/lib/data/desnz-weekly-prices";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 import { Container } from "@/components/ui/Container";
@@ -14,6 +16,7 @@ export const metadata: Metadata = pageMetadata("/resources", {
 });
 
 export default async function ResourcesPage() {
+  const { figures } = await getLatestUkWeeklyAverage();
   const claims = await getClaimEvidence();
   return (
     <>
@@ -64,6 +67,7 @@ export default async function ResourcesPage() {
           </LinkButton>
         </Container>
       </section>
+      <FuelQuiz petrolPence={figures.petrol.current} dataPeriod={figures.petrol.dataPeriod} />
     </>
   );
 }

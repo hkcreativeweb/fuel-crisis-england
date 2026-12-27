@@ -1,3 +1,4 @@
+import { GovernmentHasChoice } from "@/components/home/GovernmentHasChoice";
 import type { Metadata } from "next";
 import { getLatestUkWeeklyAverage } from "@/lib/data/desnz-weekly-prices";
 import { fuelDutyPenceOn } from "@/lib/data/pump-price-breakdown";
@@ -179,6 +180,7 @@ export default async function FuelDutyAndTaxPage() {
           </div>
         </Container>
       </section>
+      <GovernmentHasChoice />
       <PetitionBanner variant="cost" tone="slate" />
     </>
   );
