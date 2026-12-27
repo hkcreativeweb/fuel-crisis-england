@@ -9,7 +9,7 @@ export const metadata: Metadata = pageMetadata("/privacy", {
   description: `Privacy Policy for ${siteConfig.name}: what data we collect, how it is used, and your rights.`,
 });
 
-const LAST_UPDATED = "2026-09-24";
+const LAST_UPDATED = "2026-12-27";
 const CONTACT_EMAIL = siteConfig.contact.email;
 
 export default function PrivacyPage() {
@@ -31,12 +31,12 @@ export default function PrivacyPage() {
               <h2 className="text-lg font-bold text-navy-900">What we collect</h2>
               <p className="mt-2">When you sign the petition, we ask for:</p>
               <ul className="mt-2 list-disc space-y-1 pl-5">
-                <li>Your full name, email address and an optional postcode. These are checked but <strong>not stored</strong>. We keep only a one-way scrambled (hashed) copy of your email, so the same address cannot sign twice.</li>
+                <li>Your full name, email address and an optional postcode. These are checked but <strong>not stored</strong>. We keep only a one-way scrambled (hashed) copy of your email, so the same address cannot sign twice. A hashed email can still be linked back to you by someone who already knows your address, so we treat it as personal data.</li>
                 <li>Your general area or county, driver/business category, your written experience, the changes you would like to see, and your public-display choice. These are stored.</li>
               </ul>
               <p className="mt-2">When you register for updates (for example on the Planned Protest or Take Action pages), we store your name, email address, optional postcode and the types of update you chose. We use them only to send you those updates, never publish them and never share them. You can ask us to remove them at any time using the contact details on this site. Registering is not a booking and does not commit you to attending anything.</p>
               <p className="mt-2">When you post a comment on Have Your Say, we store your name, topic, comment and, if you give it, your email address. Your email is never shown publicly. Comments are held for review and only published once approved.</p>
-              <p className="mt-2">To prevent spam, we briefly keep a scrambled (hashed) form of your connection&apos;s IP address, which expires automatically within an hour.</p>
+              <p className="mt-2">To prevent spam, we briefly keep a scrambled (hashed) form of your connection&apos;s IP address, which expires automatically within an hour. The petition and comment forms also use Cloudflare Turnstile to check that a person is submitting them; your browser connects to Cloudflare to do this.</p>
             </div>
 
             <div>
@@ -88,7 +88,7 @@ export default function PrivacyPage() {
                   {CONTACT_EMAIL}
                 </a>
                 . Because we do not store petition signers&apos; names or emails, we may need details
-                such as your area and when you signed to find your entry.
+                such as your area and when you signed to find your entry. If you are unhappy with how we handle your data, you can complain to the Information Commissioner&apos;s Office (ico.org.uk).
               </p>
             </div>
 

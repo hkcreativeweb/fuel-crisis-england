@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import Image from "next/image";
 import { pageMetadata } from "@/lib/metadata";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -45,7 +43,7 @@ export default function PlannedProtestPage() {
             tone="dark"
             eyebrow="Peaceful civic action"
             title="Planned Protest"
-            description="Planning is underway for a peaceful and lawful public demonstration concerning fuel prices and their impact on households, workers and businesses."
+            description="No date, place or organiser has been confirmed. Planning is underway for a peaceful and lawful public demonstration concerning fuel prices and their impact on households, workers and businesses."
           />
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <LinkButton href="#register" size="lg" className="min-h-12">
@@ -56,20 +54,6 @@ export default function PlannedProtestPage() {
             </LinkButton>
           </div>
           </div>
-          <figure>
-            <Link href="/petition#sign-petition" className="block overflow-hidden rounded-lg border border-white/15 shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petrol-300">
-              <Image
-                src="/images/petition-crowd.webp"
-                alt="A large crowd gathered outside a building beside a board reading Fuel Crisis England, sign the petition, with a 25,000 signatures target. People hold signs including: Fuel is unaffordable; Heating or driving?; Fair fuel prices now; Share your experience, add your voice."
-                width={1024}
-                height={559}
-                priority
-                sizes="(min-width: 1024px) 560px, 100vw"
-                className="h-auto w-full"
-              />
-            </Link>
-            <figcaption className="mt-2 text-xs text-slate-300">Illustration, not a photograph of a real event. Tap the image to sign the petition.</figcaption>
-          </figure>
         </Container>
       </section>
 

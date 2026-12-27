@@ -5,7 +5,7 @@ import { siteConfig } from "@/lib/site-config";
 import { formatNumber } from "@/lib/utils";
 
 /**
- * A compact "N of 25,000 signed" line with a thin progress bar. The count comes from the same
+ * A compact signature count, with a progress bar when a target is set. The count comes from the same
  * Redis counter as the petition page, fetched when the page loads so it stays live on cached pages.
  * Nothing is shown until a real figure arrives: never an estimate.
  */
@@ -26,7 +26,7 @@ export function PetitionCountLine({ className, tone = "light" }: { className?: s
     };
   }, []);
 
-  const progress = count === null ? 0 : Math.min(100, (count / target) * 100);
+  const progress = count === null || target === null ? 0 : Math.min(100, (count / target) * 100);
 
   return (
     <div className={className} aria-live="polite">
@@ -35,9 +35,10 @@ export function PetitionCountLine({ className, tone = "light" }: { className?: s
       ) : (
         <>
           <p className={"text-sm font-semibold " + (tone === "dark" ? "text-white" : "text-navy-900")}>
-            <span className="tabular-nums">{formatNumber(count)}</span> of <span className="tabular-nums">{formatNumber(target)}</span> signed
+            <span className="tabular-nums">{formatNumber(count)}</span>
+            {target === null ? (count === 1 ? " signature" : " signatures") : ` of ${formatNumber(target)} signed`}
           </p>
-          <div
+          {target === null ? null : <div
             className={"mt-1.5 h-1.5 w-full overflow-hidden rounded-full " + (tone === "dark" ? "bg-white/20" : "bg-slate-200")}
             role="progressbar"
             aria-valuenow={Math.round(progress)}
@@ -46,7 +47,7 @@ export function PetitionCountLine({ className, tone = "light" }: { className?: s
             aria-label="Petition progress toward target"
           >
             <div className="h-full rounded-full bg-petrol-500" style={{ width: `${progress}%` }} />
-          </div>
+          </div>}
         </>
       )}
     </div>

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
+import { siteConfig } from "@/lib/site-config";
 import { PetitionCountLine } from "@/components/petition/PetitionCountLine";
 
 /** A clickable "sign the petition" banner. It links to the sign-up form on /petition. */
@@ -61,7 +62,7 @@ export function PetitionBanner({
   /** Hide the count on pages that already show the full petition counter. */
   showCount?: boolean;
 }) {
-  const v = variants[variant];
+  const v = variants[siteConfig.petitionTarget === null ? "cost" : variant];
   return (
     <section aria-label="Sign the FCE petition" className={`border-t border-slate-200 py-8 sm:py-12 ${tone === "slate" ? "bg-slate-50" : "bg-white"}`}>
       <Container>

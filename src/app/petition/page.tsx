@@ -19,6 +19,15 @@ export const metadata: Metadata = pageMetadata("/petition", {
   },
 });
 
+// Update these when the owner confirms each detail. Never fill one in by assumption.
+const petitionFacts = [
+  ["What it is for", "A protest against rising and high fuel prices for ordinary people and businesses."],
+  ["What it asks", "Further practical action to make petrol and diesel affordable for people and businesses."],
+  ["Who it will be delivered to", "Not yet decided."],
+  ["Closing date", "Not yet set."],
+  ["How it will be delivered", "Not yet arranged. We do not keep signers' names, so we can report a number of signatures but cannot hand over a list of named signatories."],
+];
+
 export default function PetitionPage() {
   return (
     <>
@@ -34,7 +43,7 @@ export default function PetitionPage() {
             This petition is operated by Fuel Crisis England, an independent initiative. It is not a government petition and is not run by any other organisation, and it is not an official UK
             Parliament petition.{" "}
             <a href="#uk-parliament-petitions" className="font-semibold text-petrol-300 underline underline-offset-2">
-              See official UK Parliament petitions on fuel duty and VAT below
+              See official UK Parliament petitions on fuel below
             </a>
             .
           </p>
@@ -54,6 +63,17 @@ export default function PetitionPage() {
           <div className="mx-auto max-w-2xl">
             <p className="text-xs font-bold uppercase tracking-[0.08em] text-petrol-600">FCE petition</p>
             <p className="mt-1 mb-6 text-sm text-charcoal-700">This is the petition hosted by Fuel Crisis England.</p>
+            <section aria-labelledby="petition-facts" className="mb-6 rounded-lg border border-slate-200 p-4 sm:p-5">
+              <h2 id="petition-facts" className="text-base font-extrabold text-navy-900 sm:text-lg">What you are signing</h2>
+              <dl className="mt-3 space-y-3 text-sm leading-relaxed text-charcoal-700">
+                {petitionFacts.map(([term, detail]) => (
+                  <div key={term}>
+                    <dt className="font-semibold text-navy-900">{term}</dt>
+                    <dd>{detail}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
             <aside aria-labelledby="what-happens-next" className="mb-6 rounded-lg border border-petrol-100 border-l-4 border-l-petrol-400 bg-petrol-50 p-4 sm:p-5">
               <h2 id="what-happens-next" className="text-base font-extrabold text-navy-900 sm:text-lg">What happens next?</h2>
               <div className="mt-2 space-y-2 text-sm leading-relaxed text-charcoal-700">

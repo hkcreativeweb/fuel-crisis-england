@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { isOutOfDate } from "../src/lib/data/freshness.ts";
 import { summarise, describeChange } from "../src/lib/data/price-summary.ts";
+import { parsePetitions } from "../src/lib/data/uk-petitions.ts";
 import { findPolicyProblems } from "../scripts/policy-checks.mjs";
 
 test("a figure is out of date only after its source's limit", () => {
@@ -36,4 +37,11 @@ test("price summary compares a week, 12 weeks, a year and the past year's peak",
   assert.equal(s.peak.price, 170);
   assert.equal(describeChange(s.peak.change), "down 34.8p");
   assert.equal(summarise(rows.slice(-3), "diesel").comparisons.length, 1);
+});
+
+test("only open road-fuel petitions are listed, closing six months after opening", () => {
+  const p = (id, action, state, opened_at) => ({ id, attributes: { action, state, opened_at, signature_count: id } });
+  const out = parsePetitions([p(1, "Remove fuel duty", "open", "2026-10-26T10:00:00Z"), p(2, "Ban fireworks", "open", "2026-10-26T10:00:00Z"), p(3, "Cap petrol prices", "closed", "2026-10-26T10:00:00Z")], "2026-12-27");
+  assert.deepEqual(out.map((x) => [x.id, x.closingDateIso]), [["1", "2027-04-26"]]);
+  assert.equal(parsePetitions([p(1, "Remove fuel duty", "open", "2026-01-01T00:00:00Z")], "2026-12-27").length, 0);
 });

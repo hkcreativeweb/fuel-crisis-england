@@ -9,7 +9,7 @@ export const siteConfig = {
     "Fuel Crisis England is an independent public-interest information and accountability platform focused on fuel prices, fuel taxation, energy-company profits, household costs and the wider impact of the fuel crisis.",
   url: "https://www.fuelcrisisengland.co.uk",
   locale: "en-GB",
-  petitionTarget: 25000,
+  petitionTarget: null as number | null, // hidden until the owner decides on a figure
   hashtag: "#FuelCrisisEngland",
   shortHashtag: "#FCE",
   independence: {
@@ -30,10 +30,9 @@ export const siteConfig = {
   },
 } as const;
 
-/** Prominent top-level links (News, Planned Protest), shown beside the topic menus in the header and in the footer. */
+/** Prominent top-level links (News), shown beside the topic menus in the header and in the footer. */
 export const primaryNavLinks = [
   { label: "News", href: "/news" },
-  { label: "Planned Protest", href: "/planned-protest" },
 ] as const;
 
 export type NavItem = {
@@ -162,12 +161,11 @@ const takeActionMenu: NavCategory = {
 
 export type HeaderEntry = { type: "link"; label: string; href: string } | { type: "menu"; category: NavCategory };
 
-/** The header's seven entries, in order. The logo also links home. Everything else stays reachable through the two menus and the footer. */
+/** The header's six entries, in order. The logo also links home. Everything else stays reachable through the two menus and the footer. */
 export const headerNav: HeaderEntry[] = [
   { type: "link", label: "Home", href: "/" },
   { type: "menu", category: fuelPricesMenu },
   { type: "link", label: "News", href: "/news" },
-  { type: "link", label: "Planned Protest", href: "/planned-protest" },
   { type: "menu", category: takeActionMenu },
   { type: "link", label: "About", href: "/about" },
   { type: "link", label: "Contact", href: "/contact" },

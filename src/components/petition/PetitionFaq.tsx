@@ -3,7 +3,7 @@ import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/lib/site-config";
 import { formatNumber } from "@/lib/utils";
 
-const target = formatNumber(siteConfig.petitionTarget);
+const target = siteConfig.petitionTarget === null ? null : formatNumber(siteConfig.petitionTarget);
 
 const faqs: { q: string; a: React.ReactNode }[] = [
   {
@@ -31,10 +31,14 @@ const faqs: { q: string; a: React.ReactNode }[] = [
       </>
     ),
   },
-  {
-    q: `What is the ${target} signature target?`,
-    a: `${target} is the goal for this Fuel Crisis England campaign petition. It is not the threshold or process of an official UK Parliament petition, and reaching it does not automatically trigger a government response. The counter shows real signatures submitted through this site.`,
-  },
+  ...(target === null
+    ? []
+    : [
+        {
+          q: `What is the ${target} signature target?`,
+          a: `${target} is the goal for this Fuel Crisis England campaign petition. It is not the threshold or process of an official UK Parliament petition, and reaching it does not automatically trigger a government response.`,
+        },
+      ]),
   {
     q: "Can I sign more than once, and do I need an account?",
     a: "You can sign once per email address, and you do not need to create an account.",
