@@ -93,9 +93,9 @@ export default function AboutPage() {
           <h2 id="who-runs-this-title" className="text-xl font-extrabold text-navy-900">Who runs this site</h2>
           <dl className="mt-4 grid max-w-3xl gap-4 text-sm leading-relaxed text-charcoal-700 sm:grid-cols-3">
             {[
-              ["Who runs it", "Not yet published."],
+              ["Who runs it", "A private individual, who runs the site themselves."],
               ["Why it was set up", "Not yet published."],
-              ["How it is funded", "Not yet published."],
+              ["How it is funded", "Self-funded by the person who runs it."],
             ].map(([term, detail]) => (
               <div key={term}>
                 <dt className="font-bold text-navy-900">{term}</dt>
