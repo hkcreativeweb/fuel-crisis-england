@@ -8,7 +8,7 @@ const positions: { text: string; href: string; link: string }[] = [
   { text: "The government has a responsibility to consider what fuel costs mean for households, workers and businesses.", href: "/our-demands", link: "Our demands" },
   { text: "Fuel Duty and VAT are government policy, and both are part of the price motorists pay.", href: "/fuel-duty-and-tax", link: "Fuel Duty and VAT" },
   { text: "International oil prices, refining and distribution costs and retailer pricing also affect the pump price.", href: "/why-is-fuel-expensive", link: "Why fuel costs what it does" },
-  { text: "Better price information is useful, but transparency alone does not make fuel affordable.", href: "/live-fuel-prices#fuel-finder", link: "Google Maps and Waze" },
+  { text: "Better price information is useful, but transparency alone does not make fuel affordable.", href: "/latest-fuel-prices#fuel-finder", link: "Google Maps and Waze" },
   { text: "We are calling for further practical action, not less attention to the problem.", href: "/our-demands", link: "What we are asking for" },
 ];
 

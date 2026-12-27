@@ -87,7 +87,7 @@ export function HistoricalExplorer() {
       {year === currentYear ? (
         <p className="mt-3 rounded border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-charcoal-700">
           <strong className="text-navy-900">Historical snapshot, not today’s price.</strong> {currentYear} is still in progress. These prices are a dated reading kept for comparison. For the current figure, see{" "}
-          <a href="/live-fuel-prices" className="font-semibold text-petrol-700 underline underline-offset-2">Live Fuel Prices</a>.
+          <a href="/latest-fuel-prices" className="font-semibold text-petrol-700 underline underline-offset-2">Latest Fuel Prices</a>.
         </p>
       ) : null}
 

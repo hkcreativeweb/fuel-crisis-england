@@ -5,6 +5,7 @@ import { FuelPricesUpdated } from "@/components/ui/FuelPricesUpdated";
 import { InternationalContext, UkPriceCards } from "@/components/home/HeroFuelDataStrip";
 import { getLatestUkWeeklyAverage } from "@/lib/data/desnz-weekly-prices";
 import { RecentTrend } from "@/components/home/RecentTrend";
+import { OutOfDate } from "@/components/ui/OutOfDate";
 import { getInternationalBenchmark } from "@/lib/data/eia-weekly-prices";
 
 /** The first section after the hero: live UK petrol and diesel, then the secondary US benchmark. */
@@ -19,12 +20,15 @@ export async function LatestFuelPrices() {
         </div>
         <RecentTrend />
         <FuelPricesUpdated className="mt-4 max-w-2xl" />
-        <Link href="/live-fuel-prices#this-week" className="group mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-navy-800 hover:text-petrol-600">
+        <Link href="/latest-fuel-prices#this-week" className="group mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-navy-800 hover:text-petrol-600">
           See what&apos;s changed this week
           <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1">
             →
           </span>
         </Link>
+        <p className="mt-6">
+          <OutOfDate source="usPumpPrices" date={benchmark.petrol.lastUpdated} />
+        </p>
         <InternationalContext benchmark={benchmark} />
       </Container>
     </section>

@@ -13,6 +13,7 @@ import type { FuelType } from "@/lib/types";
  */
 const EIA_URL = "https://www.eia.gov/dnav/pet/pet_pri_gnd_dcus_nus_w.htm";
 const REVALIDATE_SECONDS = 60 * 60 * 3;
+const HEADERS = { "User-Agent": "Mozilla/5.0 (compatible; FuelCrisisEngland/1.0; +https://www.fuelcrisisengland.co.uk)" };
 
 const text = (html: string) =>
   html.replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ");
@@ -60,7 +61,7 @@ export function parseEia(html: string): Record<FuelType, WeeklyFigure> {
 /** Never throws: returns the last verified static figures if EIA can't be read. */
 export async function getInternationalBenchmark(): Promise<Record<FuelType, WeeklyFigure>> {
   try {
-    const res = await fetch(EIA_URL, { next: { revalidate: REVALIDATE_SECONDS } });
+    const res = await fetch(EIA_URL, { headers: HEADERS, next: { revalidate: REVALIDATE_SECONDS } });
     if (!res.ok) throw new Error(`EIA responded ${res.status}`);
     return parseEia(await res.text());
   } catch (error) {

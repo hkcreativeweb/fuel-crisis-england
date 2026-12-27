@@ -12,6 +12,7 @@ import { LocalPriceVariation } from "@/components/live/LocalPriceVariation";
 import { WhatChangedThisWeek } from "@/components/live/WhatChangedThisWeek";
 import { FollowTheMoneyFlow } from "@/components/money-flow/FollowTheMoneyFlow";
 import { liveIndicators, withLatestFuelPrices } from "@/lib/data/live-snapshot";
+import { isOutOfDate, todayIso, type SourceId } from "@/lib/data/freshness";
 import { getLatestUkWeeklyAverage } from "@/lib/data/desnz-weekly-prices";
 import { getPumpPriceBreakdowns } from "@/lib/data/current-fuel-prices";
 import { getBrentWeekly, getGbpUsdDaily } from "@/lib/data/market-data";
@@ -20,8 +21,8 @@ import { currentYear } from "@/lib/data/yearly-snapshots";
 import { formatDate } from "@/lib/utils";
 import { FuelFinderSection } from "@/components/live/FuelFinderSection";
 
-export const metadata: Metadata = pageMetadata("/live-fuel-prices", {
-  title: "Live Fuel Prices",
+export const metadata: Metadata = pageMetadata("/latest-fuel-prices", {
+  title: "Latest Fuel Prices",
   description: "The latest available UK fuel-price data, updated automatically: pump prices, Fuel Duty, VAT, crude oil, exchange rates and other indicators, each with its date and source.",
 });
 
@@ -52,7 +53,7 @@ const methodology: [string, string][] = [
   ["Historical values", "Each weekly price is stored as it is recorded and an existing record is never overwritten."],
 ];
 
-export default async function LiveFuelPricesPage() {
+export default async function LatestFuelPricesPage() {
   const [{ figures }, brent, fx, breakdowns] = await Promise.all([getLatestUkWeeklyAverage(), getBrentWeekly(), getGbpUsdDaily(), getPumpPriceBreakdowns()]);
   const withFuel = withLatestFuelPrices(liveIndicators, figures);
 
@@ -69,7 +70,17 @@ export default async function LiveFuelPricesPage() {
       }
       return i;
     });
-  const byId = new Map(indicators.map((i) => [i.id, i]));
+  const sourceFor: Record<string, SourceId> = {
+    "petrol-price": "pumpPrices", "diesel-price": "pumpPrices", "crude-oil": "brent", "gbp-usd": "exchangeRate",
+    inflation: "cpi", earnings: "earnings", "minimum-wage": "minimumWage", "fuel-duty-receipts": "dutyReceipts",
+  };
+  const today = todayIso();
+  const byId = new Map(
+    indicators.map((i) => [
+      i.id,
+      sourceFor[i.id] && isOutOfDate(sourceFor[i.id], i.lastUpdated, today) ? { ...i, status: "historical" as const, dataPeriod: `Out of date: ${i.dataPeriod}` } : i,
+    ])
+  );
 
   return (
     <>
@@ -78,7 +89,7 @@ export default async function LiveFuelPricesPage() {
           <p className="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-accent-live-soft">
             <span className="h-[6px] w-[6px] rounded-full bg-accent-live" aria-hidden="true" /> Now
           </p>
-          <h1 className="max-w-2xl text-4xl font-extrabold leading-tight text-white sm:text-5xl">Live Fuel Prices</h1>
+          <h1 className="max-w-2xl text-4xl font-extrabold leading-tight text-white sm:text-5xl">Latest Fuel Prices</h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-300">The latest available UK fuel-price data, updated automatically.</p>
           <p className="mt-2 max-w-2xl text-base leading-relaxed text-slate-400">
             Pump prices, Fuel Duty, VAT, crude oil, exchange rates and other indicators are shown with their relevant date and source.
@@ -90,8 +101,8 @@ export default async function LiveFuelPricesPage() {
             </a>
             .
           </p>
-          <aside aria-label="Live does not mean annual average" className="mt-6 max-w-2xl border-l-2 border-sky-400 py-1 pl-4 text-sm leading-relaxed text-slate-200">
-            <p className="font-semibold text-white">Live does not mean annual average</p>
+          <aside aria-label="Latest does not mean annual average" className="mt-6 max-w-2xl border-l-2 border-sky-400 py-1 pl-4 text-sm leading-relaxed text-slate-200">
+            <p className="font-semibold text-white">Latest does not mean annual average</p>
             <p className="mt-1">
               A current pump price shows the latest available price. It is not the average price for the whole of {currentYear}. Completed-year figures and
               long-run trends are shown separately, in{" "}
@@ -166,7 +177,7 @@ export default async function LiveFuelPricesPage() {
 
       <section id="follow-the-money" className="scroll-mt-24 bg-white py-12 sm:py-14">
         <Container>
-          <SectionHeading eyebrow="Where does your money go?" title="Live Follow the Money" description="An illustrative breakdown of the current petrol price using the latest verified pump price and current tax rates." />
+          <SectionHeading eyebrow="Where does your money go?" title="Latest Follow the Money" description="An illustrative breakdown of the current petrol price using the latest verified pump price and current tax rates." />
           <div className="mt-8 max-w-2xl border border-white/10 bg-navy-950 p-5 sm:p-8">
             <FollowTheMoneyFlow defaultAmount={50} currentBreakdown={breakdowns.petrol} />
           </div>

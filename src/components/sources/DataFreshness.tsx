@@ -9,6 +9,8 @@ import { fuelDutyReceiptsPartYear } from "@/lib/data/hmrc-receipts";
 import { cmaMarginSource } from "@/lib/data/cma-margins";
 import { yearlySnapshots, currentYear } from "@/lib/data/yearly-snapshots";
 import { formatDate } from "@/lib/utils";
+import { OutOfDate } from "@/components/ui/OutOfDate";
+import type { SourceId } from "@/lib/data/freshness";
 
 type Entry = {
   dataset: string;
@@ -16,6 +18,7 @@ type Entry = {
   dateLabel: string;
   source: string;
   url: string | null;
+  age?: [SourceId, string | null | undefined];
 };
 
 const isIsoDate = (s: string) => /^\d{4}-\d{2}-\d{2}$/.test(s);
@@ -40,6 +43,7 @@ export async function DataFreshness() {
   const entries: Entry[] = [
     {
       dataset: "UK weekly petrol and diesel prices",
+      age: ["pumpPrices", figures.petrol.lastUpdated],
       method: fromLiveSource ? "automatic" : "manual",
       dateLabel: `Latest week: ${figures.petrol.dataPeriod.replace(/^Week commencing /, "")}`,
       source: desnzWeeklySource.name,
@@ -47,6 +51,7 @@ export async function DataFreshness() {
     },
     {
       dataset: "Brent crude oil price",
+      age: ["brent", brent.latest.date],
       method: brent.fromLiveSource ? "automatic" : "manual",
       dateLabel: `Latest week ending ${formatDate(brent.latest.date)}`,
       source: "U.S. EIA",
@@ -54,6 +59,7 @@ export async function DataFreshness() {
     },
     {
       dataset: "Pound to US dollar exchange rate",
+      age: ["exchangeRate", fx.latest.date],
       method: fx.fromLiveSource ? "automatic" : "manual",
       dateLabel: `Latest rate: ${date(fx.latest.date)}`,
       source: "Bank of England",
@@ -68,6 +74,7 @@ export async function DataFreshness() {
     },
     {
       dataset: "US average retail petrol and diesel",
+      age: ["usPumpPrices", internationalBenchmark.petrol.lastUpdated],
       method: "automatic",
       dateLabel: `Latest published: ${date(internationalBenchmark.petrol.lastUpdated)}`,
       source: "U.S. EIA",
@@ -75,6 +82,7 @@ export async function DataFreshness() {
     },
     {
       dataset: "Europe comparison (EU-27)",
+      age: ["europe", europeFuelPriceSource.dataDate],
       method: europe.automatic ? "automatic" : "manual",
       dateLabel: `Week of ${date(europeFuelPriceSource.dataDate)}, retrieved ${date(europeFuelPriceSource.publishedDate)}`,
       source: europeFuelPriceSource.name,
@@ -82,6 +90,7 @@ export async function DataFreshness() {
     },
     {
       dataset: "CPI inflation",
+      age: ["cpi", cpi?.lastUpdated],
       method: "manual",
       dateLabel: `Latest published: ${date(cpi?.lastUpdated)} (${cpi?.dataPeriod ?? ""})`,
       source: cpi?.source ?? "ONS",
@@ -89,6 +98,7 @@ export async function DataFreshness() {
     },
     {
       dataset: "Average weekly earnings",
+      age: ["earnings", earnings?.lastUpdated],
       method: "manual",
       dateLabel: `Latest published: ${date(earnings?.lastUpdated)} (${earnings?.dataPeriod ?? ""})`,
       source: earnings?.source ?? "ONS",
@@ -96,6 +106,7 @@ export async function DataFreshness() {
     },
     {
       dataset: "National Living Wage",
+      age: ["minimumWage", wage?.lastUpdated],
       method: "manual",
       dateLabel: `Rate in force from ${date(wage?.lastUpdated)}`,
       source: wage?.source ?? "GOV.UK",
@@ -103,6 +114,7 @@ export async function DataFreshness() {
     },
     {
       dataset: "Fuel Duty receipts",
+      age: ["dutyReceipts", fuelDutyReceiptsPartYear.asOf],
       method: "manual",
       dateLabel: `Latest published: ${date(fuelDutyReceiptsPartYear.asOf)} (${fuelDutyReceiptsPartYear.periodLabel})`,
       source: fuelDutyReceiptsPartYear.source,
@@ -110,6 +122,7 @@ export async function DataFreshness() {
     },
     {
       dataset: "Retailer margins",
+      age: ["retailerMargins", cmaMarginSource.publicationDate],
       method: "manual",
       dateLabel: `Published ${cmaMarginSource.publicationDate} (data to ${cmaMarginSource.dataAsOf.toLowerCase()})`,
       source: "Competition and Markets Authority",
@@ -140,7 +153,9 @@ export async function DataFreshness() {
             <p className="text-xs font-bold uppercase tracking-wide text-charcoal-600">
               {e.method === "automatic" ? "Checked automatically" : "Checked by hand"}
             </p>
-            <p className="text-sm text-charcoal-700">{e.dateLabel}</p>
+            <p className="text-sm text-charcoal-700">
+              {e.dateLabel} {e.age ? <OutOfDate source={e.age[0]} date={e.age[1]} /> : null}
+            </p>
             <p className="text-sm">
               {e.url ? (
                 <a href={e.url} target="_blank" rel="noopener noreferrer" className="-my-3 inline-block py-3 text-petrol-600 underline underline-offset-2">

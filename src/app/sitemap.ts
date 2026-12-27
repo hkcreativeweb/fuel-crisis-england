@@ -4,7 +4,7 @@ import { siteConfig } from "@/lib/site-config";
 const routes = [
   "",
   "/save-fuel-money",
-  "/live-fuel-prices",
+  "/latest-fuel-prices",
   "/fuel-prices-through-time",
   "/fuel-prices",
   "/why-is-fuel-expensive",
@@ -37,7 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map((route) => ({
     url: `${siteConfig.url}${route}`,
     lastModified: new Date(),
-    changeFrequency: route === "" || route === "/fuel-prices" || route === "/live-fuel-prices" ? "daily" : "monthly",
+    changeFrequency: route === "" || route === "/fuel-prices" || route === "/latest-fuel-prices" ? "daily" : "monthly",
     priority: route === "" ? 1 : 0.7,
   }));
 }

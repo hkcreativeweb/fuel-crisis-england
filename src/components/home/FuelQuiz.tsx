@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 /*
  * Every answer and explanation below restates facts already published on
  * this site (litre-journey.ts, pump-price-breakdown.ts, the fuel cost
- * calculator and the CMA findings on /live-fuel-prices). The pump price is
+ * calculator and the CMA findings on /latest-fuel-prices). The pump price is
  * the live GOV.UK weekly average passed in by the homepage, the same figure
  * the hero shows, so the quiz never disagrees with the rest of the page.
  * Nothing is sent anywhere: the score lives only in this component's state.

@@ -54,7 +54,7 @@ const dataOrganisations = [
 ];
 
 const tools = [
-  { label: "Fuel Prices", href: "/live-fuel-prices", description: "See current and historical fuel prices." },
+  { label: "Fuel Prices", href: "/latest-fuel-prices", description: "See current and historical fuel prices." },
   { label: "Why Is Fuel So Expensive?", href: "/why-is-fuel-expensive", description: "Understand the components between crude oil and the pump." },
   { label: "Follow the Money", href: "/follow-the-money", description: "Explore Fuel Duty, VAT, industry economics and government revenue." },
   { label: "Cost of Living", href: "/cost-of-living", description: "Explore fuel alongside wages, inflation and household costs." },

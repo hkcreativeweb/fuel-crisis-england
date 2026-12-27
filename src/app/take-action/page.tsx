@@ -196,8 +196,8 @@ export default async function TakeActionPage() {
         <Container>
           <SectionHeading eyebrow="Check the evidence" title="Check the figures yourself" description="Every figure is linked to its original source and labelled as official data, a calculation or an estimate." />
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <LinkButton href="/live-fuel-prices" variant="secondary" size="lg" className="min-h-12">
-              Live fuel prices
+            <LinkButton href="/latest-fuel-prices" variant="secondary" size="lg" className="min-h-12">
+              Latest fuel prices
             </LinkButton>
             <LinkButton href="/follow-the-money" variant="secondary" size="lg" className="min-h-12">
               Follow the money

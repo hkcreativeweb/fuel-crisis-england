@@ -3,6 +3,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { LinkButton } from "@/components/ui/Button";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { getEuropeData } from "@/lib/data/europe-live";
+import { OutOfDate } from "@/components/ui/OutOfDate";
 import { formatDate } from "@/lib/utils";
 
 const eur = (n: number) => `€${n.toFixed(2)}`;
@@ -43,7 +44,7 @@ export async function EuropeTeaser() {
         <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-charcoal-600">
           <StatusBadge status="latest-available" />
           <span>
-            Week of {formatDate(europeFuelPriceSource.dataDate)}. Source: {europeFuelPriceSource.name}. Different taxes and currencies apply, so check the method before drawing conclusions.
+            Week of {formatDate(europeFuelPriceSource.dataDate)}. <OutOfDate source="europe" date={europeFuelPriceSource.dataDate} /> Source: {europeFuelPriceSource.name}. Different taxes and currencies apply, so check the method before drawing conclusions.
           </span>
         </div>
         <div className="mt-6">

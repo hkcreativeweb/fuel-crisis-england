@@ -128,8 +128,8 @@ export default function PlannedProtestPage() {
                 Our Demands
               </a>
               . Current figures are on our{" "}
-              <a href="/live-fuel-prices" className="font-semibold text-petrol-600 underline underline-offset-2">
-                Live Fuel Prices
+              <a href="/latest-fuel-prices" className="font-semibold text-petrol-600 underline underline-offset-2">
+                Latest Fuel Prices
               </a>{" "}
               page, which names the source of each one.
             </p>

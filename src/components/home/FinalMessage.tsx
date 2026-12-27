@@ -13,7 +13,7 @@ export function FinalMessage() {
         </h2>
         <p className="mx-auto mt-6 max-w-xl text-lg font-bold text-white">Explore the data. Check the sources. Make up your own mind.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <LinkButton href="/live-fuel-prices" size="lg" className="min-h-12">
+          <LinkButton href="/latest-fuel-prices" size="lg" className="min-h-12">
             Explore the data
           </LinkButton>
           <LinkButton href="/sources" variant="outline-light" size="lg" className="min-h-12">

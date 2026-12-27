@@ -9,7 +9,7 @@ const groups: { title: string; links: { label: string; href: string }[] }[] = [
   {
     title: "Fuel prices & data",
     links: [
-      { label: "Live fuel prices", href: "/live-fuel-prices" },
+      { label: "Latest fuel prices", href: "/latest-fuel-prices" },
       { label: "Price data & chart", href: "/fuel-prices" },
       { label: "Prices through time", href: "/fuel-prices-through-time" },
       { label: "Europe compared", href: "/europe-compared" },

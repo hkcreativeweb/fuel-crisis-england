@@ -67,7 +67,7 @@ const methodology: { title: string; body: string; status: DataStatusLabel }[] = 
   {
     title: "Live versus historical information",
     status: "historical",
-    body: "Live or current figures are the most recent published readings. Historical figures describe a past date or a completed period. Every dataset carries a status label (explained below) so the two are never mixed. The Live Fuel Prices page is the place for today's figures; the year-by-year tools are for comparison.",
+    body: "Live or current figures are the most recent published readings. Historical figures describe a past date or a completed period. Every dataset carries a status label (explained below) so the two are never mixed. The Latest Fuel Prices page is the place for today's figures; the year-by-year tools are for comparison.",
   },
 ];
 

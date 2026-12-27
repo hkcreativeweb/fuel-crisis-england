@@ -45,7 +45,7 @@ export default async function FuelPricesPage() {
               What we mean by a fuel crisis
             </a>
             . For the price at a particular station, use Google Maps or Waze.{" "}
-            <a href="/live-fuel-prices#fuel-finder" className="font-semibold text-white underline underline-offset-2">
+            <a href="/latest-fuel-prices#fuel-finder" className="font-semibold text-white underline underline-offset-2">
               How fuel prices on those apps work
             </a>
             .

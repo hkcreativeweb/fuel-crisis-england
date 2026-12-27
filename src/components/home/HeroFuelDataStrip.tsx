@@ -51,7 +51,7 @@ export function UkPriceCards({ ukWeekly }: { ukWeekly: Record<FuelType, WeeklyFi
         const figure = ukWeekly[fuel];
         return (
           <article key={fuel} aria-label={`UK ${fuel} average price`} className="rounded border-2 border-navy-900 bg-white p-5 sm:p-6">
-            <Link href="/live-fuel-prices" className="group block">
+            <Link href="/latest-fuel-prices" className="group block">
               <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-charcoal-600 group-hover:text-petrol-600">{label}</h3>
               <p className="mt-1.5 text-5xl font-extrabold tabular-nums text-navy-900 transition-colors group-hover:text-petrol-600">
                 <CountUp value={figure.current} decimals={1} />
@@ -65,7 +65,7 @@ export function UkPriceCards({ ukWeekly }: { ukWeekly: Record<FuelType, WeeklyFi
                 Source: GOV.UK / DESNZ
               </a>
               <CopyFigure
-                path="/live-fuel-prices#this-week"
+                path="/latest-fuel-prices#this-week"
                 text={`${figure.current.toFixed(1)}p/L: average UK ${fuel} price, ${figure.dataPeriod.replace(/^Week commencing/, "week of")}. Source: GOV.UK / DESNZ`}
               />
             </div>

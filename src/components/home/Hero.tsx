@@ -65,7 +65,7 @@ export async function Hero() {
             <LinkButton href="/petition#sign-petition" size="lg" className="min-h-12">
               Sign the petition
             </LinkButton>
-            <LinkButton href="/live-fuel-prices" variant="outline-light" size="lg" className="min-h-12">
+            <LinkButton href="/latest-fuel-prices" variant="outline-light" size="lg" className="min-h-12">
               Explore fuel prices
             </LinkButton>
             <LinkButton href="/about#fuel-crisis" variant="outline-light" size="lg" className="min-h-12">

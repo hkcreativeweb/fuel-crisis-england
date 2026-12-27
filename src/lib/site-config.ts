@@ -64,9 +64,9 @@ export type NavCategory = {
 export const navCategories: (NavCategory & { align?: "left" | "right" })[] = [
   {
     label: "Prices",
-    href: "/live-fuel-prices",
+    href: "/latest-fuel-prices",
     items: [
-      { label: "Live Fuel Prices", href: "/live-fuel-prices", description: "This week's UK prices, tax rates and what changed" },
+      { label: "Latest Fuel Prices", href: "/latest-fuel-prices", description: "This week's UK prices, tax rates and what changed" },
       { label: "Fuel Prices", href: "/fuel-prices", description: "UK averages, a 12-month chart and a data download" },
       { label: "Fuel Prices Through Time", href: "/fuel-prices-through-time", description: "Prices, wages and tax compared year by year" },
       { label: "Europe Compared", href: "/europe-compared", description: "UK prices and taxes against the 27 EU countries" },
@@ -140,7 +140,7 @@ const categoryNamed = (label: string) => {
 /** All data and explainer pages, grouped, under the single "Fuel Prices" menu. */
 const fuelPricesMenu: NavCategory = {
   label: "Fuel Prices",
-  href: "/live-fuel-prices",
+  href: "/latest-fuel-prices",
   items: [
     ["Prices", "Prices & data"],
     ["Why fuel costs so much", "Why prices are what they are"],

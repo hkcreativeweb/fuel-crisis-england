@@ -1,4 +1,5 @@
 import { dutyFactOn } from "@/lib/data/policy-facts";
+import { isOutOfDate } from "@/lib/data/freshness";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CopyFigure } from "@/components/ui/CopyFigure";
@@ -18,6 +19,7 @@ type Row = {
   date: string;
   status: DataStatusLabel;
   source: { name: string; url: string };
+  outOfDate?: boolean;
 };
 
 function signed(n: number, digits: number, prefix = "", suffix = ""): string {
@@ -77,6 +79,12 @@ export async function WhatChangedThisWeek() {
     };
   };
 
+  // A market figure only sits beside this week's pump price if it is in date and covers nearly the same week.
+  const nearPumpWeek = (date: string) => Math.abs(Date.parse(figures.petrol.lastUpdated) - Date.parse(date)) <= 7 * 86_400_000;
+  const brentOld = isOutOfDate("brent", brent.latest.date, today);
+  const fxOld = isOutOfDate("exchangeRate", fx.latest.date, today);
+  const stale = (row: Row, old: boolean): Row => (old ? { ...row, change: "Out of date: no change shown", direction: null, outOfDate: true } : row);
+
   const rows: Row[] = [
     pump("petrol"),
     pump("diesel"),
@@ -102,14 +110,14 @@ export async function WhatChangedThisWeek() {
           source: { name: vat.source, url: vat.sourceUrl ?? "https://www.gov.uk/vat-rates" },
         }]
       : []),
-    marketRow("Brent crude", brent, (v) => `$${v.toFixed(2)}/bbl`, (d) => signed(d, 2, "$"), 0.05, "Week ending"),
-    marketRow("GBP/USD", fx, (v) => `$${v.toFixed(4)}`, (d) => signed(d, 4, "$"), 0.00005, "Rate on"),
+    stale(marketRow("Brent crude", brent, (v) => `$${v.toFixed(2)}/bbl`, (d) => signed(d, 2, "$"), 0.05, "Week ending"), brentOld),
+    stale(marketRow("GBP/USD", fx, (v) => `$${v.toFixed(4)}`, (d) => signed(d, 4, "$"), 0.00005, "Rate on"), fxOld),
   ];
 
   const petrolChange = figures.petrol.previous === null ? null : figures.petrol.current - figures.petrol.previous;
   const dieselChange = figures.diesel.previous === null ? null : figures.diesel.current - figures.diesel.previous;
-  const brentPct = brent.previous ? ((brent.latest.value - brent.previous.value) / brent.previous.value) * 100 : null;
-  const fxPct = fx.previous ? ((fx.latest.value - fx.previous.value) / fx.previous.value) * 100 : null;
+  const brentPct = brent.previous && !brentOld && nearPumpWeek(brent.latest.date) ? ((brent.latest.value - brent.previous.value) / brent.previous.value) * 100 : null;
+  const fxPct = fx.previous && !fxOld && nearPumpWeek(fx.latest.date) ? ((fx.latest.value - fx.previous.value) / fx.previous.value) * 100 : null;
 
   return (
     <section id="this-week" className="scroll-mt-24 bg-slate-50 py-12 sm:py-14">
@@ -127,7 +135,10 @@ export async function WhatChangedThisWeek() {
                   {row.direction === "up" ? <span className="sr-only">Increased: </span> : row.direction === "down" ? <span className="sr-only">Decreased: </span> : null}
                   {row.change}
                 </p>
-                <p className="mt-1 flex-1 text-xs text-charcoal-600">{row.date}</p>
+                <p className="mt-1 flex-1 text-xs text-charcoal-600">
+                  {row.date}
+                  {row.outOfDate ? <strong className="ml-2 uppercase text-amber-900">Out of date</strong> : null}
+                </p>
                 <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
                   <a
                     href={row.source.url}
@@ -139,7 +150,7 @@ export async function WhatChangedThisWeek() {
                     {shortSource(row.source.name)}
                     <span className="sr-only"> (full source: {row.source.name}; opens in a new tab)</span>
                   </a>
-                  <CopyFigure path="/live-fuel-prices#this-week" text={row.value + ": " + row.label + ", " + row.date + ". Source: " + row.source.name} />
+                  <CopyFigure path="/latest-fuel-prices#this-week" text={row.value + ": " + row.label + ", " + row.date + ". Source: " + row.source.name} />
                 </div>
               </article>
             </li>
@@ -152,9 +163,9 @@ export async function WhatChangedThisWeek() {
             GOV.UK publishes the pump-price figure, but it does not attribute each week&apos;s movement to individual causes. The data
             therefore cannot tell us exactly why the price changed.
           </p>
-          {petrolChange !== null && brentPct !== null ? (
+          {petrolChange !== null ? (
             <>
-              <p className="mt-3 text-sm font-semibold text-navy-900">What the figures show over their latest period:</p>
+              <p className="mt-3 text-sm font-semibold text-navy-900">What the figures show over their own latest periods:</p>
               <ul className="mt-1 list-disc space-y-1 pl-5 text-sm leading-relaxed text-charcoal-700">
                 <li>
                   Average petrol price: {petrolChange > 0 ? "up" : petrolChange < 0 ? "down" : "unchanged"} ({signed(petrolChange, 1, "", "p")} a litre).
@@ -164,8 +175,8 @@ export async function WhatChangedThisWeek() {
                     Average diesel price: {dieselChange > 0 ? "up" : dieselChange < 0 ? "down" : "unchanged"} ({signed(dieselChange, 1, "", "p")} a litre).
                   </li>
                 ) : null}
-                <li>Brent crude: {signed(brentPct, 1, "", "%")} over its latest week.</li>
-                {fxPct !== null ? <li>The pound against the dollar: {signed(fxPct, 1, "", "%")}.</li> : null}
+                {brentPct !== null ? <li>Brent crude: {signed(brentPct, 1, "", "%")}, week ending {formatDate(brent.latest.date)} against {formatDate(brent.previous!.date)}.</li> : null}
+                {fxPct !== null ? <li>The pound against the dollar: {signed(fxPct, 1, "", "%")}, {formatDate(fx.previous!.date)} to {formatDate(fx.latest.date)}.</li> : null}
                 <li>{dutyChanged ? "Fuel Duty changed during this period." : "Fuel Duty did not change."}</li>
               </ul>
             </>

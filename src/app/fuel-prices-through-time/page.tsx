@@ -37,8 +37,8 @@ export default async function FuelPricesThroughTimePage() {
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">
                 What happened before: completed historical periods only, each clearly dated and sourced.
                 For what&apos;s happening today, see{" "}
-                <a href="/live-fuel-prices" className="font-semibold underline underline-offset-2">
-                  Live Fuel Prices
+                <a href="/latest-fuel-prices" className="font-semibold underline underline-offset-2">
+                  Latest Fuel Prices
                 </a>
                 .
               </p>
@@ -119,8 +119,8 @@ export default async function FuelPricesThroughTimePage() {
             <h2 className="text-xl font-bold text-white">Want to know what&apos;s happening right now?</h2>
             <p className="mt-2 max-w-xl text-sm text-slate-300">Live and latest-available figures, kept separate from these historical ones.</p>
           </div>
-          <LinkButton href="/live-fuel-prices" size="lg">
-            Live Fuel Prices
+          <LinkButton href="/latest-fuel-prices" size="lg">
+            Latest Fuel Prices
           </LinkButton>
         </Container>
       </section>

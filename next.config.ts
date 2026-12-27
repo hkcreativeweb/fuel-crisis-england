@@ -41,6 +41,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/live-fuel-prices",
+        destination: "/latest-fuel-prices",
+        permanent: true,
+      },
+      {
         source: "/food-and-essential-costs-news",
         destination: "/news",
         permanent: true,

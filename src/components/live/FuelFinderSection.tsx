@@ -136,7 +136,7 @@ export function FuelFinderSection({ compact = false, prices }: { compact?: boole
             <span className="sr-only"> (opens in a new tab)</span>
           </LinkButton>
           {compact ? (
-            <LinkButton href="/live-fuel-prices#fuel-finder" variant="secondary" className="min-h-12">
+            <LinkButton href="/latest-fuel-prices#fuel-finder" variant="secondary" className="min-h-12">
               Read the full explainer <span aria-hidden="true">→</span>
             </LinkButton>
           ) : (

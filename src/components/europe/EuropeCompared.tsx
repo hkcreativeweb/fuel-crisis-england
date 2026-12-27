@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import type { FuelType } from "@/lib/types";
 import type { EuropeData } from "@/lib/data/europe-live";
 import { cn, formatDate } from "@/lib/utils";
+import { OutOfDate } from "@/components/ui/OutOfDate";
 
 export function EuropeCompared({ data }: { data: EuropeData }) {
   const europeFuelPrices = data.prices;
@@ -184,7 +185,7 @@ export function EuropeCompared({ data }: { data: EuropeData }) {
           <a href={europeFuelPriceSource.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-petrol-600 underline underline-offset-2">
             {europeFuelPriceSource.name}
           </a>
-          , data for the week of {formatDate(europeFuelPriceSource.dataDate)}, retrieved {formatDate(europeFuelPriceSource.publishedDate)}. UK figures use the same
+          , data for the week of {formatDate(europeFuelPriceSource.dataDate)}, retrieved {formatDate(europeFuelPriceSource.publishedDate)}. <OutOfDate source="europe" date={europeFuelPriceSource.dataDate} /> UK figures use the same
           GOV.UK/DESNZ data as the rest of this site, converted to EUR using the {data.fxSource}.
           EUR figures are for comparison only. They are not what UK motorists pay.
         </p>
