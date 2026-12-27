@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
+import { siteConfig } from "@/lib/site-config";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Card } from "@/components/ui/Card";
@@ -43,8 +44,11 @@ export default function PlannedProtestPage() {
             tone="dark"
             eyebrow="Peaceful civic action"
             title="Planned Protest"
-            description="No date, place or organiser has been confirmed. Planning is underway for a peaceful and lawful public demonstration concerning fuel prices and their impact on households, workers and businesses."
+            description="Planning is underway for a peaceful and lawful public demonstration concerning fuel prices and their impact on households, workers and businesses."
           />
+          <p className="mt-4 max-w-2xl border-l-4 border-petrol-400 pl-4 text-base font-bold text-white">
+            {siteConfig.protestAnnouncement} No date, place or organiser has been confirmed yet.
+          </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <LinkButton href="#register" size="lg" className="min-h-12">
               Register for Protest Updates

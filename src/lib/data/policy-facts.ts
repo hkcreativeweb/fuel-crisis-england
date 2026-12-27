@@ -174,3 +174,13 @@ export function mostlyTaxWording(petrolPence: number, dieselPence: number, isoDa
       "Fuel Duty is a fixed amount per litre, so its share falls when pump prices rise and grows when they fall. VAT is always one-sixth of the pump price at the 20% rate.",
   };
 }
+
+/** Fuel Duty plus the VAT inside the pump price, in pounds, for a number of litres. */
+export function taxPaid(litres: number, pumpPence: number, dutyPence: number, vatPercent: number): number {
+  return (litres * (dutyPence + (pumpPence * vatPercent) / (100 + vatPercent))) / 100;
+}
+
+/** Extra pounds for those litres if the July 2027 duty rise, and the VAT on it, reached the pump in full. */
+export function julyRiseCost(litres: number): number {
+  return (litres * (fuelDutyJuly2027.value - fuelDutyCurrent.value) * (1 + vatOnFuel.value / 100)) / 100;
+}

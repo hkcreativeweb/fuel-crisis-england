@@ -8,8 +8,7 @@ import { getNews } from "@/lib/server/news-feeds";
 export async function LatestNewsPreview({ count = 4 }: { count?: number }) {
   const { articles, ok } = await getNews();
   if (!ok || articles.length === 0) return null;
-  // Fuel stories lead (this is a fuel site); the rest follow, each group newest first.
-  const picks = [...articles.filter((a) => a.section === "Fuel"), ...articles.filter((a) => a.section !== "Fuel")].slice(0, count);
+  const picks = articles.slice(0, count);
 
   return (
     <section className="bg-white py-12 sm:py-14">

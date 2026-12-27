@@ -9,6 +9,8 @@ export const siteConfig = {
     "Fuel Crisis England is an independent public-interest information and accountability platform focused on fuel prices, fuel taxation, energy-company profits, household costs and the wider impact of the fuel crisis.",
   url: "https://www.fuelcrisisengland.co.uk",
   locale: "en-GB",
+  /** The owner's promise: protest details are announced once the petition reaches this many e-signatures. */
+  protestAnnouncement: "We plan a peaceful protest. It will be announced after the petition reaches 100 e-signatures.",
   petitionTarget: null as number | null, // hidden until the owner decides on a figure
   hashtag: "#FuelCrisisEngland",
   shortHashtag: "#FCE",

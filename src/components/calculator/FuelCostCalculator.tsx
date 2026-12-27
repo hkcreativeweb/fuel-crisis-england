@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { calculateFuelCost } from "@/lib/calculator/fuel-cost";
+import { dutyFactOn, fuelDutyJuly2027, julyRiseCost, longDate, taxPaid, vatOnFuel } from "@/lib/data/policy-facts";
 import { formatGBP } from "@/lib/utils";
 import { Card } from "@/components/ui/Card";
 import { HowWeCalculate } from "@/components/ui/HowWeCalculate";
@@ -140,6 +141,10 @@ export function FuelCostCalculator({ prices }: { prices: LiveFuelPrices }) {
     [inputsValid, milesPerWeek, mpg, pencePerLitre, weeks]
   );
 
+  const today = new Date().toISOString().slice(0, 10);
+  const duty = dutyFactOn(today).value;
+  const annualLitres = result ? result.litresPerWeek * weeks : 0;
+
   const incomeShare =
     result && !validationMessage(monthlyIncome, LIMITS.income) ? (result.monthlyCost / monthlyIncome) * 100 : null;
 
@@ -214,6 +219,24 @@ export function FuelCostCalculator({ prices }: { prices: LiveFuelPrices }) {
         <Result label="Per month (average)" value={result ? formatGBP(result.monthlyCost) : "—"} />
         <Result label="Per year" value={result ? formatGBP(result.annualCost) : "—"} highlight />
       </div>
+
+      {result ? (
+        <div className="mt-5 rounded-md border border-slate-200 p-4 text-sm text-charcoal-700" aria-live="polite">
+          <p>
+            <strong className="text-navy-900">Tax in that: {formatGBP(taxPaid(result.litresPerWeek, pencePerLitre, duty, vatOnFuel.value))} a week, {formatGBP(taxPaid(annualLitres, pencePerLitre, duty, vatOnFuel.value))} a year</strong>{" "}
+            (Fuel Duty at {duty}p a litre plus {vatOnFuel.value}% VAT).
+          </p>
+          {today < fuelDutyJuly2027.start ? (
+            <p className="mt-2">
+              The rise to {fuelDutyJuly2027.value}p from {longDate(fuelDutyJuly2027.start)}, announced but not yet law, would add up to{" "}
+              <strong className="text-navy-900">{formatGBP(julyRiseCost(annualLitres))} a year</strong> including VAT. The full change may not reach the pump.{" "}
+              <a href={fuelDutyJuly2027.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-petrol-600 underline underline-offset-2">
+                HMRC source
+              </a>
+            </p>
+          ) : null}
+        </div>
+      ) : null}
 
       {result && risen ? (
         <div className="mt-5 rounded-md border-l-4 border-petrol-500 bg-petrol-50 p-4 text-sm text-charcoal-700" aria-live="polite">

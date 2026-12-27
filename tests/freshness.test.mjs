@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { isOutOfDate } from "../src/lib/data/freshness.ts";
 import { summarise, describeChange } from "../src/lib/data/price-summary.ts";
 import { parsePetitions } from "../src/lib/data/uk-petitions.ts";
+import { isAboutRoadFuel } from "../src/lib/news-filter.ts";
 import { findPolicyProblems } from "../scripts/policy-checks.mjs";
 
 test("a figure is out of date only after its source's limit", () => {
@@ -44,4 +45,9 @@ test("only open road-fuel petitions are listed, closing six months after opening
   const out = parsePetitions([p(1, "Remove fuel duty", "open", "2026-10-26T10:00:00Z"), p(2, "Ban fireworks", "open", "2026-10-26T10:00:00Z"), p(3, "Cap petrol prices", "closed", "2026-10-26T10:00:00Z")], "2026-12-27");
   assert.deepEqual(out.map((x) => [x.id, x.closingDateIso]), [["1", "2027-04-26"]]);
   assert.equal(parsePetitions([p(1, "Remove fuel duty", "open", "2026-01-01T00:00:00Z")], "2026-12-27").length, 0);
+});
+
+test("news keeps road fuel stories and drops reviews, energy bills and shopping", () => {
+  for (const t of ["Petrol prices fall again", "Fuel duty rise due in July", "Oil price jumps as OPEC meets", "What the pay-per-mile charge means for drivers' road tax"]) assert.equal(isAboutRoadFuel(t), true, t);
+  for (const t of ["Toyota Yaris review: a diesel rival", "Energy bills to rise as fuel costs climb", "Best shopping discount codes for fuel", "Data centres fuel fears over water"]) assert.equal(isAboutRoadFuel(t), false, t);
 });

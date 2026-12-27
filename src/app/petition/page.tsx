@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
+import { siteConfig } from "@/lib/site-config";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PetitionForm } from "@/components/petition/PetitionForm";
@@ -23,6 +24,7 @@ export const metadata: Metadata = pageMetadata("/petition", {
 const petitionFacts = [
   ["What it is for", "A protest against rising and high fuel prices for ordinary people and businesses."],
   ["What it asks", "Further practical action to make petrol and diesel affordable for people and businesses."],
+  ["What happens at 100 signatures", siteConfig.protestAnnouncement],
   ["Who it will be delivered to", "Not yet decided."],
   ["Closing date", "Not yet set."],
   ["How it will be delivered", "Not yet arranged. We do not keep signers' names, so we can report a number of signatures but cannot hand over a list of named signatories."],

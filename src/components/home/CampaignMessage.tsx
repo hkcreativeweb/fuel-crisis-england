@@ -1,4 +1,5 @@
 import { EnlargeableImage } from "@/components/ui/EnlargeableImage";
+import { siteConfig } from "@/lib/site-config";
 import { Container } from "@/components/ui/Container";
 import { LinkButton } from "@/components/ui/Button";
 import { ContentTag } from "@/components/ui/ContentTag";
@@ -31,6 +32,7 @@ export function CampaignMessage() {
               </LinkButton>
             </div>
             <PetitionCountLine className="mt-5 max-w-xs" />
+            <p className="mt-2 text-sm font-semibold text-navy-900">{siteConfig.protestAnnouncement}</p>
           </div>
 
           <figure className="self-start rounded-lg border border-slate-200 p-4">

@@ -10,7 +10,7 @@ import { PetitionBanner } from "@/components/petition/PetitionBanner";
 export const metadata: Metadata = pageMetadata("/news", {
   title: "News",
   description:
-    "UK fuel and cost-of-living news in one place: petrol and diesel prices, fuel duty, food prices, supermarket prices, food inflation, household costs and the wider economy, linked from external publishers.",
+    "UK news about petrol and diesel prices, oil, Fuel Duty and driving costs, linked from external publishers.",
 });
 
 // Feeds are re-read at most every 30 minutes.
@@ -27,8 +27,8 @@ export default async function NewsPage() {
             as="h1"
             tone="dark"
             eyebrow="News"
-            title="Fuel, Food & Cost of Living News"
-            description="Fuel prices, food and grocery prices, household costs and the wider economy, gathered from external publishers and organisations."
+            title="Fuel and driving cost news"
+            description="Petrol and diesel prices, oil, Fuel Duty and driving costs, gathered from external publishers."
           />
         </Container>
       </section>

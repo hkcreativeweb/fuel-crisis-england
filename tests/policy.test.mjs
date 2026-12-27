@@ -9,6 +9,8 @@ import {
   taxShare,
   mostlyTaxWording,
   policyFacts,
+  taxPaid,
+  julyRiseCost,
 } from "../src/lib/data/policy-facts.ts";
 
 test("duty rate changes on 1 July 2027 and not before", () => {
@@ -58,4 +60,9 @@ test("no page or component types a current or future duty rate", () => {
   const walk = (dir) => readdirSync(dir).flatMap((n) => (statSync(join(dir, n)).isDirectory() ? walk(join(dir, n)) : [join(dir, n)]));
   const bad = walk("src").filter((f) => /\.tsx?$/.test(f) && !allowed.test(f) && /52\.95|55\.95|60\.59/.test(readFileSync(f, "utf8")));
   assert.deepEqual(bad, []);
+});
+
+test("fuel cost tool: tax paid and the July 2027 rise", () => {
+  assert.equal(taxPaid(100, 120, 52.95, 20).toFixed(2), "72.95");
+  assert.equal(julyRiseCost(1000).toFixed(2), "91.68");
 });

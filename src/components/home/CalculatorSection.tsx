@@ -9,8 +9,8 @@ export function CalculatorSection({ prices }: { prices: LiveFuelPrices }) {
       <Container>
         <SectionHeading
           eyebrow="What changes when the price changes?"
-          title="How much does fuel cost you?"
-          description="Enter your mileage and vehicle economy to estimate your fuel cost."
+          title="My fuel cost"
+          description="Enter your miles, mpg and fuel type to see your weekly and yearly cost and the tax in it."
         />
         <div className="mt-10 max-w-4xl">
           <FuelCostCalculator prices={prices} />

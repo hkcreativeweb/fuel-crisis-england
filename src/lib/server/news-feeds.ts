@@ -1,9 +1,7 @@
 import "server-only";
+import { isAboutRoadFuel } from "@/lib/news-filter";
 import { redis } from "@/lib/server/redis";
 import { newsArticles as curatedArticles } from "@/lib/data/take-action-config";
-
-export type NewsTopic = "Fuel" | "Food & Groceries" | "Cost of Living" | "Economy" | "Transport";
-export type NewsSection = "Fuel" | "Food" | "Economy";
 
 export type FeedArticle = {
   publisher: string;
@@ -13,24 +11,23 @@ export type FeedArticle = {
   /** Short snippet from the publisher's own feed, truncated; empty if none. */
   summary: string;
   url: string;
-  topics: NewsTopic[];
-  /** Which hub section the article leads in. */
-  section: NewsSection;
 };
 
 type Feed = { publisher: string; url: string; hosts: string[]; /** General or international feeds: keep only stories that mention the UK. */ ukOnly?: boolean };
 
 /** Free public RSS/Atom feeds. To add a publisher, add a line here. Links are only accepted from the listed hosts. */
 const FEEDS: Feed[] = [
+  { publisher: "The Guardian", url: "https://www.theguardian.com/money/petrol-prices/rss", hosts: ["theguardian.com"] },
+  { publisher: "The Guardian", url: "https://www.theguardian.com/business/oil/rss", hosts: ["theguardian.com"] },
+  { publisher: "GOV.UK", url: "https://www.gov.uk/search/all.atom?keywords=%22fuel+duty%22&content_purpose_supergroup%5B%5D=news_and_communications&order=updated-newest", hosts: ["gov.uk"] },
   { publisher: "BBC News", url: "https://feeds.bbci.co.uk/news/business/rss.xml", hosts: ["bbc.co.uk", "bbc.com"], ukOnly: true },
   { publisher: "The Guardian", url: "https://www.theguardian.com/uk/business/rss", hosts: ["theguardian.com"], ukOnly: true },
   { publisher: "The Guardian", url: "https://www.theguardian.com/money/rss", hosts: ["theguardian.com"], ukOnly: true },
   { publisher: "Sky News", url: "https://feeds.skynews.com/feeds/rss/business.xml", hosts: ["news.sky.com", "sky.com"], ukOnly: true },
   { publisher: "CNN", url: "http://rss.cnn.com/rss/money_news_economy.rss", hosts: ["cnn.com", "edition.cnn.com"], ukOnly: true },
   { publisher: "Which?", url: "https://www.which.co.uk/news/feed", hosts: ["which.co.uk"] },
-  { publisher: "GOV.UK", url: "https://www.gov.uk/search/news-and-communications.atom?keywords=food+prices", hosts: ["gov.uk"] },
   { publisher: "GOV.UK", url: "https://www.gov.uk/search/news-and-communications.atom?keywords=fuel+duty", hosts: ["gov.uk"] },
-  { publisher: "GOV.UK", url: "https://www.gov.uk/search/news-and-communications.atom?keywords=cost+of+living", hosts: ["gov.uk"] },
+  { publisher: "GOV.UK", url: "https://www.gov.uk/search/news-and-communications.atom?keywords=petrol+diesel+prices", hosts: ["gov.uk"] },
 ];
 
 /** The publishers whose public RSS/Atom feeds are read automatically (for the transparency note on /news). */
@@ -41,39 +38,12 @@ const MAX_AGE_DAYS = 45;
 const MAX_ARTICLES = 150;
 const SUMMARY_CHARS = 150;
 
-const FUEL = /\b(petrol|diesel|fuel|forecourts?|oil prices?|crude|brent|opec|refiner\w*)\b/i;
-const FOOD_DIRECT = /\b(food inflation|grocery inflation|food prices?|grocery prices?|shopping basket)\b/i;
-const FOOD_TOPIC =
-  /\b(food|foods|grocer(?:y|ies)|supermarkets?|tesco|sainsbury'?s?|asda|morrisons|aldi|lidl|ocado|waitrose|farm(?:er|ers|ing)?|agricultur\w*|harvest|crops?|dairy|wholesale)\b/i;
-const COST_ANGLE =
-  /\b(prices?|costs?|inflation|bills?|afford\w*|cheaper|dearer|shortages?|supply|squeeze|expensive|rise[sn]?|rising|fell|fall(?:s|ing)?|wages?|subsid\w*|tariffs?|vat)\b/i;
-const COL = /\b(cost[- ]of[- ]living|living costs?|household (?:bills?|costs?|budgets?|finances)|energy bills?|price cap|squeeze)\b/i;
-const ECON = /\b(inflation|cpi|consumer prices?|interest rates?|bank of england|wages?|pay rises?)\b/i;
-
 /** Stories must be about the UK (for general or international feeds), and not opinion, letters, cartoons or party politics. */
 const UK_TERMS = /\b(uk|u\.k\.|britain|british|england|scotland|wales|london|sterling|bank of england|motorists?|ofgem|rac|cma|desnz|hmrc|pump prices?)\b/i;
 const NOT_NEWS = /(\bcartoon\b|\bbrief letters\b|\bletters?\b\s*\||\s\|\s|\bopinion\b)/i;
 const PARTY_POLITICS = /\b(labour|conservatives?|tories|tory|reform uk|lib dems?|liberal democrats?|green party|snp|plaid cymru|starmer|badenoch|farage|reeves|trump|putin)\b/i;
 /** Party names anywhere in the headline or summary keep a story out of the hub: it should not read as party-political coverage. */
 const PARTY_NAMES = /\b(labour|conservatives?|tories|tory|reform uk|lib dems?|liberal democrats?|green party|snp|plaid cymru)\b/i;
-const TRANSPORT = /\b(transport|motorists?|drivers?|haulage|freight|rail fares?|bus fares?|roads?|vehicles?|electric cars?)\b/i;
-
-/** Decides whether an article is relevant and which topics it belongs to; null means "not relevant". */
-function classify(haystack: string): { topics: NewsTopic[]; section: NewsSection } | null {
-  const fuel = FUEL.test(haystack);
-  const food = FOOD_DIRECT.test(haystack) || (FOOD_TOPIC.test(haystack) && COST_ANGLE.test(haystack));
-  const col = COL.test(haystack);
-  const econ = ECON.test(haystack);
-  const transport = TRANSPORT.test(haystack) && COST_ANGLE.test(haystack);
-  const topics: NewsTopic[] = [];
-  if (fuel) topics.push("Fuel");
-  if (food) topics.push("Food & Groceries");
-  if (col) topics.push("Cost of Living");
-  if (econ) topics.push("Economy");
-  if (transport) topics.push("Transport");
-  if (topics.length === 0) return null;
-  return { topics, section: fuel ? "Fuel" : food ? "Food" : "Economy" };
-}
 
 function decode(s: string): string {
   return s
@@ -133,14 +103,12 @@ function parseFeed(xml: string, feed: Feed): FeedArticle[] {
     if (published > now + 3_600_000 || now - published > MAX_AGE_DAYS * 86_400_000) continue;
 
     const description = tag(block, "description") || tag(block, "summary");
-    const feedCategories = [...block.matchAll(/<category[^>]*>([\s\S]*?)<\/category>/gi)].map((m) => text(m[1])).join(" ");
-    const haystack = `${title} ${description} ${feedCategories}`;
-    const result = classify(haystack);
-    if (!result) continue;
+    const haystack = `${title} ${description}`;
+    if (!isAboutRoadFuel(title)) continue;
     if (NOT_NEWS.test(title) || PARTY_POLITICS.test(title) || PARTY_NAMES.test(`${title} ${description}`)) continue;
     if (feed.ukOnly && !UK_TERMS.test(haystack)) continue;
 
-    out.push({ publisher: feed.publisher, title, date: new Date(published).toISOString(), summary: snippet(description), url, topics: result.topics, section: result.section });
+    out.push({ publisher: feed.publisher, title, date: new Date(published).toISOString(), summary: snippet(description), url });
   }
   return out;
 }
@@ -151,8 +119,8 @@ function curated(): FeedArticle[] {
   return curatedArticles.flatMap((a) => {
     const published = Date.parse(a.date);
     if (!Number.isFinite(published) || published > now + 3_600_000 || now - published > MAX_AGE_DAYS * 86_400_000) return [];
-    const result = classify(a.title + " " + a.summary) ?? { topics: ["Fuel" as const], section: "Fuel" as const };
-    return [{ publisher: a.source, title: a.title, date: new Date(published).toISOString(), summary: a.summary, url: a.url, ...result }];
+    if (!isAboutRoadFuel(a.title)) return [];
+    return [{ publisher: a.source, title: a.title, date: new Date(published).toISOString(), summary: a.summary, url: a.url }];
   });
 }
 
@@ -218,7 +186,7 @@ export async function getNews(): Promise<NewsResult> {
   if (live.anyFeedRead) return { articles: live.articles, ok: true, awaitingUpdate: false, retrievedAt: new Date().toISOString() };
 
   const stored = await readStoredNews();
-  if (stored) return { articles: stored.articles, ok: true, awaitingUpdate: true, retrievedAt: stored.retrievedAt };
+  if (stored) return { articles: stored.articles.filter((a) => isAboutRoadFuel(a.title)), ok: true, awaitingUpdate: true, retrievedAt: stored.retrievedAt };
   return { articles: [], ok: false, awaitingUpdate: false, retrievedAt: null };
 }
 
