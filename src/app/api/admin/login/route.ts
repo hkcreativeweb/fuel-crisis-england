@@ -39,7 +39,7 @@ export async function POST(request: Request) {
 
   const session = await createAdminSession();
   if (!session) {
-    return NextResponse.json({ success: false, error: "Admin login is not configured." }, { status: 503 });
+    return NextResponse.json({ success: false, error: "Admin login is unavailable. Please try again shortly." }, { status: 503 });
   }
 
   const response = NextResponse.json({ success: true });
