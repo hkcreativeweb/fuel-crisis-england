@@ -6,8 +6,8 @@ import { interestTopics } from "@/lib/data/take-action-config";
 /**
  * Persistent store for "Register for updates" sign-ups, in the same Upstash
  * Redis database as comments and the petition. One record per email address
- * (keyed by a hash of the email, so repeat submissions update the record
- * instead of creating duplicates). Unlike petition signatures, the name and
+ * (keyed by a hash of the email, so there are no duplicates and a repeat
+ * submission leaves the first record unchanged). Unlike petition signatures, the name and
  * email ARE stored here, because the whole point is to contact the person
  * with the updates they chose. This is stated on the privacy page.
  */
@@ -65,20 +65,12 @@ export async function registerForUpdates(input: { name: unknown; email: unknown;
 
   const id = emailId(email);
   const now = new Date().toISOString();
-  const existing = await redisWithStatus<string | null>(["HGET", LIST_KEY, id]);
-  if (!existing.ok) return { ok: false, status: 503, error: UNAVAILABLE };
-
-  let createdAt = now;
-  if (existing.result) {
-    try {
-      createdAt = (JSON.parse(existing.result) as Registration).createdAt ?? now;
-    } catch {
-      // Unreadable old record: replace it.
-    }
-  }
-  const record: Registration = { id, name, email, postcode: postcode || null, interests, createdAt, updatedAt: now };
-  const saved = await redis(["HSET", LIST_KEY, id, JSON.stringify(record)]);
-  return saved === null ? { ok: false, status: 503, error: UNAVAILABLE } : { ok: true };
+  const record: Registration = { id, name, email, postcode: postcode || null, interests, createdAt: now, updatedAt: now };
+  // HSETNX: only a new email address is saved. Anyone can type someone else's
+  // address, so an existing record is never changed from the public form. The
+  // reply is the same either way, so it doesn't reveal who has registered.
+  const saved = await redisWithStatus(["HSETNX", LIST_KEY, id, JSON.stringify(record)]);
+  return saved.ok ? { ok: true } : { ok: false, status: 503, error: UNAVAILABLE };
 }
 
 /** Newest first. Admin use only. Returns null if storage is unavailable. */

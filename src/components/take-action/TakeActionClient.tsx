@@ -123,7 +123,7 @@ export function InterestForm() {
     return (
       <div role="status" className="border-l-2 border-emerald-600 py-1 pl-4 text-sm leading-relaxed text-charcoal-700">
         <p className="font-semibold text-emerald-800">Thank you. You&apos;re registered for updates.</p>
-        <p className="mt-1">We&apos;ll only send the updates you chose. Registering is not a booking and doesn&apos;t commit you to attending anything. To be removed, contact us using the details on this page.</p>
+        <p className="mt-1">We&apos;ll only send the updates you chose. Registering is not a booking and doesn&apos;t commit you to attending anything. If you had already registered, your earlier choices are unchanged. To change them or be removed, contact us using the details on this page.</p>
       </div>
     );
   }
