@@ -2,9 +2,7 @@ import { EnlargeableImage } from "@/components/ui/EnlargeableImage";
 import { Container } from "@/components/ui/Container";
 
 const panels = {
-  2: { w: 496, h: 454, alt: "Cartoon panel: a worried character squeezed onto a crowded bus with a goat and a goose, thinking about his wallet. The sign says max capacity 150 souls, plus pets if they fit." },
   3: { w: 496, h: 454, alt: "Cartoon panel: a character pedals a bicycle fitted with hamster wheels past a sign pricing unleaded in one debt-free child and diesel in a decent night's sleep." },
-  4: { w: 496, h: 454, alt: "Cartoon panel: a character clutches his head at a barter-only pump where an attendant holds a wheel of cheese. The sign says unleaded costs artisanal cheese and diesel a vintage vinyl collection." },
   5: { w: 568, h: 940, alt: "Cartoon panel: a worried character in a tin helmet points at a fuel nozzle held by a knight in armour beside a price board showing £2.99 unleaded and £3.19 diesel, asking why fuel at £3 must be delivered via an armoured secure deposit-box." },
   7: { w: 450, h: 460, alt: "Cartoon panel: a character in a tin helmet stands by a steampunk bicycle-rickshaw labelled UK Alternative Transit V2.0, while a ticket-office worker says UK Alternative Plan 1 costs your life savings, with a 38-year wait list." },
 } as const;
