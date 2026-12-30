@@ -1,3 +1,4 @@
+import { TankAndShare } from "@/components/prices/TankAndShare";
 import type { Metadata } from "next";
 import { LatestNewsPreview } from "@/components/news/LatestNewsPreview";
 import { Hero } from "@/components/home/Hero";
@@ -69,6 +70,7 @@ export default async function HomePage() {
           </div>
         </Container>
       </section>
+      <TankAndShare />
       <DutyDates />
       <CalculatorSection prices={prices} />
       <CampaignMessage />

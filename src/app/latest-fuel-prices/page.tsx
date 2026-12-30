@@ -1,3 +1,4 @@
+import { TankAndShare } from "@/components/prices/TankAndShare";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 import { Container } from "@/components/ui/Container";
@@ -126,6 +127,8 @@ export default async function LatestFuelPricesPage() {
       </section>
 
       <AtAGlance />
+
+      <TankAndShare />
 
       <WhatChangedThisWeek />
 
