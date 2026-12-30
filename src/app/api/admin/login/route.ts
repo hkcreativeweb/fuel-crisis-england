@@ -1,3 +1,4 @@
+import { readJsonObject } from "@/lib/server/read-body";
 import { NextResponse } from "next/server";
 import { createHash } from "crypto";
 import { createAdminSession, verifyPassword } from "@/lib/server/admin-auth";
@@ -25,10 +26,8 @@ export async function POST(request: Request) {
     );
   }
 
-  let body: Record<string, unknown>;
-  try {
-    body = await request.json();
-  } catch {
+  const body = await readJsonObject(request);
+  if (!body) {
     return NextResponse.json({ success: false }, { status: 400 });
   }
 

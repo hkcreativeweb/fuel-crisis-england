@@ -1,3 +1,4 @@
+import { readJsonObject } from "@/lib/server/read-body";
 import { NextResponse } from "next/server";
 import { isAdminRequest } from "@/lib/server/admin-auth";
 import { deleteComment, moderateComment, type CommentStatus } from "@/lib/server/comment-store";
@@ -10,10 +11,8 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
   }
 
   const { id } = await params;
-  let body: Record<string, unknown>;
-  try {
-    body = await request.json();
-  } catch {
+  const body = await readJsonObject(request);
+  if (!body) {
     return NextResponse.json({ success: false, error: "Invalid request body." }, { status: 400 });
   }
 

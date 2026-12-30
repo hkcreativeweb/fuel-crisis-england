@@ -1,3 +1,4 @@
+import { readJsonObject } from "@/lib/server/read-body";
 import { NextResponse } from "next/server";
 import { getApprovedComments, submitComment } from "@/lib/server/comment-store";
 import { notifyNewComment } from "@/lib/server/notify";
@@ -29,10 +30,8 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  let body: Record<string, unknown>;
-  try {
-    body = await request.json();
-  } catch {
+  const body = await readJsonObject(request);
+  if (!body) {
     return NextResponse.json({ success: false, errors: { form: "Invalid request body." } }, { status: 400 });
   }
 

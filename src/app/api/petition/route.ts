@@ -1,3 +1,4 @@
+import { readJsonObject } from "@/lib/server/read-body";
 import { NextResponse } from "next/server";
 import { getPetitionSignatureCount, recordPetitionSubmission } from "@/lib/server/petition-store";
 import { checkSubmission, tooManyLinks } from "@/lib/server/spam-guard";
@@ -31,10 +32,8 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  let body: Record<string, unknown>;
-  try {
-    body = await request.json();
-  } catch {
+  const body = await readJsonObject(request);
+  if (!body) {
     return NextResponse.json({ success: false, errors: { form: "Invalid request body." } }, { status: 400 });
   }
 
