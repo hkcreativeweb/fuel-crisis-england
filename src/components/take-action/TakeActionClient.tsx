@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { TurnstileWidget, type TurnstileHandle } from "@/components/ui/TurnstileWidget";
 import { Button } from "@/components/ui/Button";
 import { interestTopics, shareText } from "@/lib/data/take-action-config";
 
@@ -68,6 +69,12 @@ export function InterestForm() {
   const [topics, setTopics] = useState<string[]>([]);
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const startedAt = useRef(0);
+  const turnstileRef = useRef<TurnstileHandle>(null);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, []);
 
   function toggle(topic: string) {
     setTopics((t) => (t.includes(topic) ? t.filter((x) => x !== topic) : [...t, topic]));
@@ -91,6 +98,8 @@ export function InterestForm() {
           interests: topics,
           consent: data.get("consent") === "on",
           companyWebsite: data.get("companyWebsite"),
+          formStartedAt: startedAt.current,
+          turnstileToken,
         }),
       });
       const body = await res.json().catch(() => null);
@@ -102,9 +111,11 @@ export function InterestForm() {
       }
       setErrors(body?.errors ?? { form: "Something went wrong. Please try again." });
       setStatus("error");
+      turnstileRef.current?.reset();
     } catch {
       setErrors({ form: "Couldn't reach the server. Please check your connection and try again." });
       setStatus("error");
+      turnstileRef.current?.reset();
     }
   }
 
@@ -157,6 +168,9 @@ export function InterestForm() {
           </span>
         </label>
         {err("consent")}
+      </div>
+      <div className="sm:col-span-2">
+        <TurnstileWidget ref={turnstileRef} onToken={setTurnstileToken} />
       </div>
       {errors.form ? (
         <div className="sm:col-span-2" role="alert">

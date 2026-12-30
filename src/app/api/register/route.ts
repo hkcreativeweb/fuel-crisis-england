@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { registerForUpdates } from "@/lib/server/registration-store";
+import { checkSubmission, clientIpFrom } from "@/lib/server/spam-guard";
 
 export async function POST(request: Request) {
   let body: Record<string, unknown>;
@@ -14,14 +15,19 @@ export async function POST(request: Request) {
     return NextResponse.json({ success: true });
   }
 
-  const forwarded = request.headers.get("x-forwarded-for");
+  const guard = await checkSubmission(request, body);
+  if (!guard.ok) {
+    if (guard.silent) return NextResponse.json({ success: true });
+    return NextResponse.json({ success: false, errors: { form: guard.error } }, { status: guard.status });
+  }
+
   const result = await registerForUpdates({
     name: body.name,
     email: body.email,
     postcode: body.postcode,
     interests: body.interests,
     consent: body.consent,
-    ip: forwarded ? forwarded.split(",")[0].trim() : "unknown",
+    ip: clientIpFrom(request),
   });
 
   if (!result.ok) {
